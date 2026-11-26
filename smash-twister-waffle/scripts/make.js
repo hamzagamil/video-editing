@@ -16,7 +16,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 .bar{width:90px;height:3px;background:#E8B04B;margin:14px 0 18px}
 `;
 const pages={
- title:`<div class=c><div class="arl gold" style="font-size:46px">قريباً</div><div class=line></div>
+ title:`<div class=c><img src="logo_white.png" style="width:170px;margin-bottom:10px;filter:drop-shadow(0 4px 20px rgba(0,0,0,.5))"><div class="arl gold" style="font-size:46px;margin-top:10px">قريباً</div><div class=line></div>
   <div class=en style="font-size:120px;line-height:1">SMASH</div>
   <div class=en style="font-size:120px;line-height:1">TWISTER</div>
   <div class=en style="font-size:120px;line-height:1">WAFFLE</div><div class=line></div>
@@ -24,8 +24,9 @@ const pages={
  smash:`<div class=lab><div class=num>01</div><div class=bar></div><div class=en style="font-size:120px;line-height:.95">SMASH<br>BURGER</div><div class=ar style="font-size:56px;text-align:left">سماش برجر</div></div>`,
  waffle:`<div class=lab><div class=num>02</div><div class=bar></div><div class=en style="font-size:130px;line-height:.95">WAFFLE</div><div class=ar style="font-size:56px;text-align:left">وافل</div></div>`,
  twister:`<div class=lab><div class=num>03</div><div class=bar></div><div class=en style="font-size:130px;line-height:.95">TWISTER</div><div class=ar style="font-size:56px;text-align:left">تويستر</div></div>`,
- end:`<div class=c><div class=ar style="font-size:150px;line-height:1.2">قريباً</div><div class=en style="font-size:64px;color:#E8B04B">COMING SOON</div><div class=line></div>
-  <div class=ar style="font-size:50px">سماش برجر · تويستر · وافل</div></div>`,
+ end:`<div class=c style="background:radial-gradient(ellipse at 50% 40%,#22769f 0%,#186389 55%,#0f4663 100%);text-shadow:none"><img src="logo_white.png" style="width:330px"><div class=line style="margin:60px 0 34px"></div><div class=ar style="font-size:120px;line-height:1.2">قريباً</div><div class=en style="font-size:60px;color:#E8B04B;margin-top:6px">COMING SOON</div>
+  <div class=ar style="font-size:46px;margin-top:40px;opacity:.92">سماش برجر · تويستر · وافل</div></div>`,
+ wm:`<img src="logo_white.png" style="position:absolute;right:64px;top:90px;width:84px;opacity:.85;filter:drop-shadow(0 3px 12px rgba(0,0,0,.5))">`,
 };
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
 for(const [k,h] of Object.entries(pages)){require('fs').writeFileSync('ov/'+k+'.html','<meta charset=utf-8><style>'+css+'</style>'+h);await p.goto(F.replace('/npmf','')+'/ov/'+k+'.html');console.log(k, await p.evaluate(async()=>{const r=await Promise.allSettled(['120px Bebas','800 50px Cairo','50px CairoL'].map(f=>document.fonts.load(f,'SMASH سماش')));await document.fonts.ready;return r.map(x=>x.status+':'+(x.value?x.value.length:x.reason))}));await p.waitForTimeout(300);
