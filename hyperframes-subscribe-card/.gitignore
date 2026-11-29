@@ -1,0 +1,6 @@
+node_modules/
+snapshots/
+*.mp4
+.hyperframes/
+render.log
+assets/sfx/

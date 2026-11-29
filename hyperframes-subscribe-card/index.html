@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>لايك واشترك</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/cairo-arabic-700-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/cairo-arabic-800-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:900;font-display:block;src:url('assets/fonts/cairo-arabic-900-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200E;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:900;font-display:block;src:url('assets/fonts/cairo-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2713;}
+      :root { --paper:#E9E0D3; --paper-dark:#D4C8B8; --paper-light:#F6F0E7; --cream:#FFFDF7;
+              --ink:#1B1D1E; --ink-soft:#3A3D3E; --graphite:#5A5C5E;
+              --accent-warm:#E66A21; --accent-warm-dark:#C85218; --gold:#D8A44A; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1080px; height:1920px; overflow:hidden; background:#E9E0D3; }
+      #root { position:relative; width:1080px; height:1920px; overflow:hidden; direction:rtl; font-family:'Cairo', sans-serif; color:var(--ink);
+        background-color:#E9E0D3;
+        background-image:
+          linear-gradient(90deg, transparent 989px, rgba(230,106,33,.28) 989px, rgba(230,106,33,.28) 991px, transparent 991px),
+          repeating-linear-gradient(0deg, transparent 0 53px, rgba(27,29,30,.055) 53px 54px),
+          repeating-linear-gradient(90deg, transparent 0 53px, rgba(27,29,30,.04) 53px 54px),
+          radial-gradient(120% 85% at 50% 32%, #F6F0E7 0%, #E9E0D3 58%, #D9CCB9 100%); }
+      #grain { position:absolute; inset:0; width:1080px; height:1920px; mix-blend-mode:overlay; opacity:.32; }
+      .t { position:absolute; left:80px; right:80px; text-align:center; }
+      #kick { top:470px; font-weight:700; font-size:62px; color:var(--ink-soft); }
+      #hero { top:560px; font-weight:900; font-size:104px; line-height:1.15; }
+      #hero .warm { color:var(--accent-warm-dark); }
+      .mask { display:block; overflow:hidden; padding:0.2em 0.06em 0.36em; margin:-0.1em -0.06em -0.2em; }
+      .mask > .in { display:block; }
+      .btn { position:absolute; top:880px; height:150px; border-radius:75px; display:flex; align-items:center; justify-content:center; gap:22px;
+             font-weight:900; font-size:66px; line-height:1; }
+      #like { right:150px; width:360px; background:var(--cream); color:var(--ink); box-shadow: inset 0 0 0 6px var(--ink), 0 10px 24px rgba(27,29,30,.18); }
+      #sub { left:150px; width:380px; background:var(--accent-warm-dark); color:var(--cream); box-shadow: 0 10px 24px rgba(27,29,30,.22); }
+      #sub .done { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; border-radius:75px;
+                   background:var(--ink-soft); color:var(--cream); opacity:0; }
+      .btn svg { width:70px; height:70px; }
+      #bellrow { top:1110px; display:flex; align-items:center; justify-content:center; gap:24px; font-weight:800; font-size:58px; color:var(--ink-soft); }
+      #bell { width:96px; height:96px; }
+      .tap { position:absolute; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; border:6px solid var(--ink); opacity:0; }
+      #tap1 { left:750px; top:955px; } #tap2 { left:340px; top:955px; }
+      #rule { position:absolute; left:300px; width:480px; top:1290px; height:6px; background:var(--gold); border-radius:3px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.6" data-fps="30" data-width="1080" data-height="1920" lang="ar" dir="rtl">
+      <img id="grain" src="assets/textures/paper-grain.png" alt="" aria-hidden="true" data-layout-ignore>
+      <div id="kick" class="t">لو الفيديو عجبك</div>
+      <div id="hero" class="t"><span class="mask"><span class="in">اعمل <span class="warm">لايك</span> و<span class="warm">اشترك</span></span></span></div>
+      <div id="like" class="btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="thumb" fill="#1B1D1E" d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+        <span>لايك</span>
+      </div>
+      <div id="sub" class="btn" data-layout-allow-overlap><span id="subtx">اشترك</span><span class="done">مشترك <span style="font-family:'Cairo';">✓</span></span></div>
+      <div id="bellrow" class="t">
+        <svg id="bell" viewBox="0 0 24 24" aria-hidden="true"><path id="bellp" fill="#3A3D3E" d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        <span id="belltx">وفعّل الجرس</span>
+      </div>
+      <div id="rule"></div>
+      <div id="tap1" class="tap"></div>
+      <div id="tap2" class="tap"></div>
+      <!-- the same sound cues as the Guardiola reel's like/subscribe card: pop, click, pop, click, notification -->
+      <audio id="s0" class="clip" src="assets/sfx/pop.mp3" data-start="0.15" data-duration="0.72" data-volume="0.19" data-track-index="1"></audio>
+      <audio id="s1" class="clip" src="assets/sfx/click.mp3" data-start="0.8" data-duration="0.36" data-volume="0.26" data-track-index="2"></audio>
+      <audio id="s2" class="clip" src="assets/sfx/pop.mp3" data-start="1.05" data-duration="0.72" data-volume="0.19" data-track-index="1"></audio>
+      <audio id="s3" class="clip" src="assets/sfx/click.mp3" data-start="1.65" data-duration="0.36" data-volume="0.26" data-track-index="2"></audio>
+      <audio id="s4" class="clip" src="assets/sfx/notification.mp3" data-start="1.85" data-duration="1.15" data-volume="0.19" data-track-index="1"></audio>
+    </div>
+    <script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  gsap.set(["#like", "#sub"], { scale: 0.6, opacity: 0 });
+  gsap.set("#bellrow", { opacity: 0 });
+  gsap.set("#rule", { scaleX: 0, transformOrigin: "50% 50%" });
+  // 0.15 pop: the line and both buttons arrive
+  tl.fromTo("#hero .in", { yPercent: 40, opacity: 0.6 }, { yPercent: 0, opacity: 1, duration: 0.34, ease: "expo.out" }, 0);
+  tl.to("#like", { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 0.15);
+  tl.to("#sub", { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 0.22);
+  // 0.80 click: like is tapped and fills orange
+  tl.fromTo("#tap1", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.4, ease: "power2.out", immediateRender: false }, 0.8);
+  tl.to("#like", { scale: 0.92, duration: 0.07, ease: "power2.in" }, 0.8);
+  tl.to("#like", { scale: 1, duration: 0.22, ease: "back.out(3)" }, 0.87);
+  tl.to("#thumb", { fill: "#C85218", duration: 0.08, ease: "none" }, 0.82);
+  tl.to("#like", { color: "#C85218", duration: 0.08, ease: "none" }, 0.82);
+  // 1.05 pop: the subscribe button calls for attention
+  tl.to("#sub", { scale: 1.08, duration: 0.14, ease: "power2.out" }, 1.05);
+  tl.to("#sub", { scale: 1, duration: 0.2, ease: "power2.inOut" }, 1.19);
+  tl.to("#bellrow", { opacity: 1, duration: 0.2, ease: "power2.out" }, 1.1);
+  // 1.65 click: subscribed
+  tl.fromTo("#tap2", { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.4, ease: "power2.out", immediateRender: false }, 1.65);
+  tl.to("#sub", { scale: 0.92, duration: 0.07, ease: "power2.in" }, 1.65);
+  tl.to("#sub", { scale: 1, duration: 0.22, ease: "back.out(3)" }, 1.72);
+  tl.to("#sub .done", { opacity: 1, duration: 0.08, ease: "none" }, 1.68);
+  tl.to("#subtx", { opacity: 0, duration: 0.08, ease: "none" }, 1.68);
+  // 1.85 notification: the bell rings (finite wobble) and turns orange
+  tl.to("#bellp", { fill: "#C85218", duration: 0.08, ease: "none" }, 1.85);
+  tl.to("#belltx", { color: "#C85218", duration: 0.08, ease: "none" }, 1.85);
+  tl.fromTo("#bell", { rotation: 0, transformOrigin: "50% 10%" },
+    { keyframes: [{ rotation: 18, duration: 0.08 }, { rotation: -16, duration: 0.1 }, { rotation: 12, duration: 0.1 }, { rotation: -8, duration: 0.1 }, { rotation: 0, duration: 0.12 }] }, 1.85);
+  tl.to("#rule", { scaleX: 1, duration: 0.45, ease: "power3.out" }, 1.9);
+  tl.set({}, {}, 3.6);
+  window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
