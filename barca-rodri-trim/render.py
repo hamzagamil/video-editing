@@ -15,7 +15,7 @@ Timeline (seconds of the edited talk):
   J 36.10–40.35 split: Rodri close-up freeze, pulses on each "رهيب"
   K 40.35–end   full face, ease out
 """
-import json, subprocess, sys
+import json, os, subprocess, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
@@ -23,10 +23,12 @@ FACE, MATCH, TRACK, OUT = sys.argv[1:5]
 W, H, FPS = 1080, 1920, 30
 PANEL_Y, PANEL_H = 170, 604            # footage panel (640x358 scaled 1.6875)
 FACE_Y = PANEL_Y + PANEL_H + 24        # face panel top in split layout
-YEL = (255, 210, 63)                   # accent (BGR handled where needed)
+YEL = (198, 255, 0)                    # Spin Kora neon lime #C6FF00 (RGB; BGR is (0, 255, 198))
 F_BOLD = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"
 F_XB = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 F_MED = "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+F_AR = os.environ.get("CAIRO_BLACK", "cairo-ar-900.ttf")   # Cairo Black (Arabic), converted from the repo's woff2
+from PIL import ImageFilter
 _fonts = {}
 def font(p, s):
     if (p, s) not in _fonts: _fonts[(p, s)] = ImageFont.truetype(p, s)
@@ -114,7 +116,7 @@ def spotlight(img, cx, cy, rx, ry, amount):
     dim = 1 - 0.68 * amount * (1 - m)
     return (img.astype(np.float32) * dim[..., None]).astype(np.uint8)
 
-def ring(img, cx, cy, rx, ry, prog, color=(63, 210, 255), th=5):
+def ring(img, cx, cy, rx, ry, prog, color=(0, 255, 198), th=5):
     """Ellipse drawn on progressively (prog 0..1), with a soft glow. color is BGR."""
     if prog <= 0: return img
     glow = np.zeros_like(img)
@@ -142,7 +144,7 @@ def split_frame(i, t, panel, seg_t0, header=True):
     # face panel
     fh = H - FACE_Y
     out[FACE_Y:, :] = face_view(i, zoom_split(t), W, fh, face_at=0.40)
-    cv2.line(out, (0, FACE_Y - 12), (W, FACE_Y - 12), (63, 210, 255), 4, cv2.LINE_AA)
+    cv2.line(out, (0, FACE_Y - 12), (W, FACE_Y - 12), (0, 255, 198), 4, cv2.LINE_AA)
     return out
 
 PULSES = [38.95, 39.43, 39.83]           # each "رهيب"
@@ -155,7 +157,7 @@ def zoom_split(t):
 def header(d, t, t0):
     a = ramp(t, t0, t0 + 0.3)
     text(d, W // 2, 62, "BARÇA 2–1 ATLÉTICO", 58, alpha=a, anchor="mm")
-    text(d, W // 2, 118, "LALIGA  •  2 DEC 2026", 30, fill=(255, 210, 63), alpha=a, f=F_MED, anchor="mm")
+    text(d, W // 2, 118, "LALIGA  •  2 DEC 2026", 30, fill=YEL, alpha=a, f=F_MED, anchor="mm")
 
 # ---------- tactics board ----------
 BW, BH = 1080, PANEL_H
@@ -189,22 +191,22 @@ def board(t):
     if hl > 0:
         x = int(back[0][0])
         for y in range(PY0, PY1, 24):
-            cv2.line(img, (x, y), (x, y + 12), (63, 210, 255), 3, cv2.LINE_AA)
+            cv2.line(img, (x, y), (x, y + 12), (0, 255, 198), 3, cv2.LINE_AA)
         if hl > 0.3:
             ax = int(bp(DEEP, 0)[0])
-            cv2.arrowedLine(img, (ax, BH // 2), (x - 20, BH // 2), (63, 210, 255), 4, cv2.LINE_AA, tipLength=0.25)
+            cv2.arrowedLine(img, (ax, BH // 2), (x - 20, BH // 2), (0, 255, 198), 4, cv2.LINE_AA, tipLength=0.25)
     # Rodri zone between the lines
     zone = ramp(t, 31.4, 32.0)
     if zone > 0:
         ov = img.copy()
-        cv2.ellipse(ov, (int(rod[0] - 30), int(rod[1])), (int(115 * eout(zone)), int(190 * eout(zone))), 0, 0, 360, (63, 210, 255), -1, cv2.LINE_AA)
+        cv2.ellipse(ov, (int(rod[0] - 30), int(rod[1])), (int(115 * eout(zone)), int(190 * eout(zone))), 0, 0, 360, (0, 255, 198), -1, cv2.LINE_AA)
         img = cv2.addWeighted(ov, 0.28, img, 0.72, 0)
     # links Rodri ↔ defence ↔ midfield
     lk = ramp(t, 33.9, 34.7)
     if lk > 0:
         for tgt in (back[1], back[2], mids[0], mids[2]):
             ex = rod[0] + (tgt[0] - rod[0]) * eout(lk); ey = rod[1] + (tgt[1] - rod[1]) * eout(lk)
-            cv2.line(img, (int(rod[0]), int(rod[1])), (int(ex), int(ey)), (63, 210, 255), 5, cv2.LINE_AA)
+            cv2.line(img, (int(rod[0]), int(rod[1])), (int(ex), int(ey)), (0, 255, 198), 5, cv2.LINE_AA)
     # opponents between the lines (appear on "واحد في خط النص")
     oa = ramp(t, 29.0, 29.4)
     for p in opp:
@@ -234,7 +236,7 @@ def board(t):
     if hi > 0:
         img = ring(img, rod[0], rod[1], 34, 34, hi, th=5)
         pulse = 0.5 + 0.5 * np.sin((t - 28.6) * 6)
-        cv2.circle(img, (int(rod[0]), int(rod[1])), int(40 + 8 * pulse), (63, 210, 255), 2, cv2.LINE_AA)
+        cv2.circle(img, (int(rod[0]), int(rod[1])), int(40 + 8 * pulse), (0, 255, 198), 2, cv2.LINE_AA)
     return img, dict(rod=rod, hl=hl, zone=zone, lk=lk, hi=hi, back=back)
 
 # ---------- render ----------
@@ -257,14 +259,29 @@ for i in frames_to_do:
     t = i / FPS
     name, t0 = seg_at(t)
     if name in "ACEK":
-        if name == "A": z = 1.0 + 0.07 * (t / 5.9)
+        if name == "A": z = 1.0 + 0.07 * (t / 5.9) + 0.14 * (1 - eout(t / 0.45))   # punch-in on frame 0
         elif name == "C": z = 1.16 + 0.03 * ((t - t0) / 2.9)
         elif name == "E": z = 1.30
         else: z = 1.12 - 0.10 * eout((t - t0) / 0.7)
         fr = face_view(i, z, W, H)
         def deco(d, ov, name=name, t=t, t0=t0):
-            if name == "A":
-                a = ramp(t, 0.3, 0.8) * (1 - ramp(t, 5.4, 5.85))
+            if name == "A" and t < 2.35:                         # hook, readable from frame 0
+                a = 1 - ramp(t, 2.0, 2.3)
+                sc = 1 + 0.18 * (1 - eout(t / 0.22))
+                cy = 1300
+                f0 = font(F_AR, 100)
+                l_, _, r_, _ = ImageDraw.Draw(ov).textbbox((0, 0), "سر دفاع برشلونة؟", font=f0, direction="rtl", language="ar")
+                fs = int(100 * min(1.0, 900 / (r_ - l_)) * sc)       # fits 900 px wide at rest
+                f = font(F_AR, fs)
+                band = Image.new("RGBA", (W, 260), (13, 13, 13, int(170 * a)))
+                ov.alpha_composite(band, (0, cy - 130))
+                glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                ImageDraw.Draw(glow).text((W // 2, cy), "سر دفاع برشلونة؟", font=f, fill=YEL + (int(255 * a),), anchor="mm", direction="rtl", language="ar")
+                ov.alpha_composite(glow.filter(ImageFilter.GaussianBlur(14)))
+                d.text((W // 2, cy), "سر دفاع برشلونة؟", font=f, fill=(255, 255, 255, int(255 * a)), anchor="mm",
+                       direction="rtl", language="ar", stroke_width=7, stroke_fill=(0, 0, 0, int(255 * a)))
+            if name == "A" and t >= 2.35:
+                a = ramp(t, 2.35, 2.7) * (1 - ramp(t, 5.4, 5.85))
                 grad = Image.new("L", (1, 420)); grad.putdata([int(200 * (1 - y / 420)) for y in range(420)])
                 ov.paste(Image.new("RGBA", (W, 420), (0, 0, 0, 255)), (0, 0), grad.resize((W, 420)).point(lambda v: int(v * a)))
                 text(d, W // 2, 150, "BARÇA 2–1 ATLÉTICO", 76, alpha=a, anchor="mm", stroke=2)
@@ -285,7 +302,7 @@ for i in frames_to_do:
                 for (x, y) in grp:
                     a = ramp(t, t0 + 0.25 + 0.11 * n, t0 + 0.45 + 0.11 * n); n += 1
                     if a > 0:
-                        panel = ring(panel, x * SX, y * SY, 26 * a, 10 * a, a, color=(63, 210, 255), th=3)
+                        panel = ring(panel, x * SX, y * SY, 26 * a, 10 * a, a, color=(0, 255, 198), th=3)
                 la = ramp(t, 14.2, 14.9)                         # lines on "وكل لاعب في مكانه"
                 if la > 0:
                     for (x1, y1), (x2, y2) in zip(grp, grp[1:]):
