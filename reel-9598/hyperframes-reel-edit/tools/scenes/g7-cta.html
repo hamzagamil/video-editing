@@ -1,0 +1,30 @@
+<!--STYLE-->
+#g7-bub { position:absolute; left:110px; top:300px; width:860px; height:780px; }
+#g7-h { top: 400px; font-size: 186px; line-height: 1.0; }
+#g7-h .line { display:block; }
+#g7-cta { top: 1120px; font-size: 58px; font-weight: 800; color: var(--ink); }
+#g7-cta b { color: var(--accent-warm-dark); font-weight: 900; }
+<!--/STYLE-->
+    <svg id="g7-bub" viewBox="0 0 860 760" width="860" height="760" aria-hidden="true">
+      <path id="g7-path" d="M110 30 H750 Q830 30 830 110 V560 Q830 640 750 640 H330 L190 750 L215 640 H110 Q30 640 30 560 V110 Q30 30 110 30 Z" fill="#FFFDF7" stroke="#1B1D1E" stroke-width="10" stroke-linejoin="round" />
+    </svg>
+    <div id="g7-h" class="hero"><span class="line"><span class="mask"><span id="g7-h1" class="in">مش</span></span></span><span class="line"><span class="mask"><span id="g7-h2" class="in warm">مبسوط</span></span></span></div>
+    <div id="g7-cta" class="kicker"><span id="g7-c1" class="w">وانت؟</span> <span id="g7-c2" class="w">اكتب <b>رأيك</b> في التعليقات</span></div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  const rise = (s, t, d = 0.34) => tl.fromTo(s, t < 0.06 ? { yPercent: 40, opacity: 0.5 } : { yPercent: 108, opacity: 0 }, { yPercent: 0, opacity: 1, duration: d, ease: "expo.out" }, t);
+  const bin = (s, t, d = 0.17) => tl.fromTo(s, t < 0.06 ? { opacity: 0.5, filter: "blur(4px)" } : { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+  const draw = (s, t, d = 0.4, ease = "power2.inOut") => {
+    document.querySelectorAll(s).forEach((p) => {
+      const L = Math.ceil(p.getTotalLength());
+      tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: t < 0.06 ? L * 0.6 : L }, { strokeDashoffset: 0, duration: d, ease }, t);
+    });
+  };
+  draw("#g7-path", 0, 0.5, "power3.out");
+  tl.fromTo("#g7-bub", { scale: 0.94, transformOrigin: "50% 60%" }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+  rise("#g7-h1", 0);
+  rise("#g7-h2", {{w105}}, 0.38);
+  bin("#g7-c1", {{w105}}, 0.2);
+  bin("#g7-c2", {{w105}} + 0.14, 0.2);
+  window.__timelines["{{ID}}"] = tl;
+  </script>

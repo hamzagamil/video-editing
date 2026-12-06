@@ -1,0 +1,62 @@
+<template>
+  <style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/cairo-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/cairo-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:block;src:url('assets/fonts/cairo-arabic-600-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:block;src:url('assets/fonts/cairo-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/cairo-arabic-700-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/cairo-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/cairo-arabic-800-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/cairo-latin-800-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:900;font-display:block;src:url('assets/fonts/cairo-arabic-900-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:900;font-display:block;src:url('assets/fonts/cairo-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+#root { position:absolute; inset:0; overflow:hidden; direction:rtl;   --paper:#E9E0D3; --paper-dark:#D4C8B8; --paper-light:#F6F0E7; --cream:#FFFDF7;  --ink:#1B1D1E; --ink-soft:#3A3D3E; --accent-warm:#E66A21; --accent-warm-dark:#C85218;  --accent-cool:#2A8791; --accent-cool-dark:#216A72; --accent-gold:#D8A44A;
+  background: radial-gradient(120% 85% at 50% 30%, #F6F0E7 0%, #E9E0D3 56%, #DACDBB 100%);
+  font-family:'Cairo', sans-serif; color:var(--ink); }
+#root .sheet { position:absolute; inset:46px; border:2px solid rgba(27,29,30,.09); border-radius:4px; }
+#root .kicker { position:absolute; left:80px; right:80px; text-align:center; font-weight:700;
+  font-size:52px; line-height:1.3; color:var(--ink-soft); }
+#root .hero { position:absolute; left:70px; right:70px; text-align:center; font-weight:900;
+  line-height:1.12; color:var(--ink); }
+#root .mask { display:inline-block; overflow:hidden; padding:0.2em 0.06em 0.36em; margin:-0.1em -0.06em -0.2em; vertical-align:top; }
+#root .mask > .in { display:block; }
+#root .w { display:inline-block; }
+#root .warm { color:var(--accent-warm-dark); }
+#root .cool { color:var(--accent-cool-dark); }
+#root svg { position:absolute; overflow:visible; }
+
+#g7-bub { position:absolute; left:110px; top:300px; width:860px; height:780px; }
+#g7-h { top: 400px; font-size: 186px; line-height: 1.0; }
+#g7-h .line { display:block; }
+#g7-cta { top: 1120px; font-size: 58px; font-weight: 800; color: var(--ink); }
+#g7-cta b { color: var(--accent-warm-dark); font-weight: 900; }
+
+  </style>
+  <div id="root" data-composition-id="g7" data-width="1080" data-height="1920" data-duration="2.3333" lang="ar" dir="rtl">
+    <div class="sheet" aria-hidden="true"></div>
+<svg id="g7-bub" viewBox="0 0 860 760" width="860" height="760" aria-hidden="true">
+      <path id="g7-path" d="M110 30 H750 Q830 30 830 110 V560 Q830 640 750 640 H330 L190 750 L215 640 H110 Q30 640 30 560 V110 Q30 30 110 30 Z" fill="#FFFDF7" stroke="#1B1D1E" stroke-width="10" stroke-linejoin="round" />
+    </svg>
+    <div id="g7-h" class="hero"><span class="line"><span class="mask"><span id="g7-h1" class="in">مش</span></span></span><span class="line"><span class="mask"><span id="g7-h2" class="in warm">مبسوط</span></span></span></div>
+    <div id="g7-cta" class="kicker"><span id="g7-c1" class="w">وانت؟</span> <span id="g7-c2" class="w">اكتب <b>رأيك</b> في التعليقات</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  const rise = (s, t, d = 0.34) => tl.fromTo(s, t < 0.06 ? { yPercent: 40, opacity: 0.5 } : { yPercent: 108, opacity: 0 }, { yPercent: 0, opacity: 1, duration: d, ease: "expo.out" }, t);
+  const bin = (s, t, d = 0.17) => tl.fromTo(s, t < 0.06 ? { opacity: 0.5, filter: "blur(4px)" } : { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+  const draw = (s, t, d = 0.4, ease = "power2.inOut") => {
+    document.querySelectorAll(s).forEach((p) => {
+      const L = Math.ceil(p.getTotalLength());
+      tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: t < 0.06 ? L * 0.6 : L }, { strokeDashoffset: 0, duration: d, ease }, t);
+    });
+  };
+  draw("#g7-path", 0, 0.5, "power3.out");
+  tl.fromTo("#g7-bub", { scale: 0.94, transformOrigin: "50% 60%" }, { scale: 1, duration: 0.5, ease: "expo.out" }, 0);
+  rise("#g7-h1", 0);
+  rise("#g7-h2", 0.22, 0.38);
+  bin("#g7-c1", 0.22, 0.2);
+  bin("#g7-c2", 0.22 + 0.14, 0.2);
+  window.__timelines["g7"] = tl;
+  </script>
+</template>

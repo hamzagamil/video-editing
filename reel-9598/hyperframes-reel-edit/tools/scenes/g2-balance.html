@@ -1,0 +1,48 @@
+<!--STYLE-->
+#g2-k { top: 330px; font-size: 96px; font-weight: 900; color: var(--ink); }
+#g2-scale { position:absolute; left:0; top:640px; width:1080px; height:640px; }
+#g2-beam { position:absolute; left:140px; top:120px; width:800px; height:420px; }
+.g2-pan { position:absolute; top:262px; width:300px; text-align:center; font:900 112px/1.1 'Cairo',sans-serif; }
+#g2-pr { right:0; } #g2-pl { left:0; }
+#g2-or { position:absolute; left:440px; right:440px; top:26px; text-align:center; font:800 54px/1 'Cairo',sans-serif; color:var(--ink-soft); }
+<!--/STYLE-->
+    <div id="g2-k" class="kicker"><span class="mask"><span id="g2-k1" class="in">مش إن</span></span> <span class="mask"><span id="g2-k2" class="in warm">الأهلي</span></span></div>
+    <div id="g2-scale">
+      <svg viewBox="0 0 1080 640" width="1080" height="640" aria-hidden="true" style="left:0;top:0">
+        <path id="g2-post" d="M540 130 V560" stroke="#1B1D1E" stroke-width="10" stroke-linecap="round" fill="none" />
+        <path id="g2-base" d="M400 570 H680" stroke="#1B1D1E" stroke-width="12" stroke-linecap="round" fill="none" />
+        <circle cx="540" cy="118" r="16" fill="#1B1D1E" />
+      </svg>
+      <div id="g2-beam">
+        <svg viewBox="0 0 800 420" width="800" height="420" aria-hidden="true" style="left:0;top:0">
+          <path d="M40 0 H760" stroke="#1B1D1E" stroke-width="10" stroke-linecap="round" fill="none" />
+          <path d="M650 0 L560 230 M650 0 L740 230 M150 0 L60 230 M150 0 L240 230" stroke="#1B1D1E" stroke-width="3" fill="none" opacity=".6" />
+          <path id="g2-bowl-r" d="M530 230 Q650 330 770 230 Z" fill="#FFFDF7" stroke="#1B1D1E" stroke-width="5" />
+          <path id="g2-bowl-l" d="M30 230 Q150 330 270 230 Z" fill="#FFFDF7" stroke="#1B1D1E" stroke-width="5" />
+        </svg>
+        <div id="g2-pr" class="g2-pan"><span class="mask"><span id="g2-w1" class="in">وحش</span></span></div>
+        <div id="g2-pl" class="g2-pan"><span class="mask"><span id="g2-w2" class="in">حلو</span></span></div>
+        <div id="g2-or"><span id="g2-o1" class="w">ولا</span></div>
+      </div>
+    </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  const rise = (s, t, d = 0.34) => tl.fromTo(s, t < 0.06 ? { yPercent: 40, opacity: 0.5 } : { yPercent: 108, opacity: 0 }, { yPercent: 0, opacity: 1, duration: d, ease: "expo.out" }, t);
+  const bin = (s, t, d = 0.17) => tl.fromTo(s, t < 0.06 ? { opacity: 0.5, filter: "blur(4px)" } : { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+  const draw = (s, t, d = 0.4, ease = "power2.inOut") => {
+    document.querySelectorAll(s).forEach((p) => {
+      const L = Math.ceil(p.getTotalLength());
+      tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: t < 0.06 ? L * 0.6 : L }, { strokeDashoffset: 0, duration: d, ease }, t);
+    });
+  };
+  rise("#g2-k1", 0);
+  rise("#g2-k2", {{w19}});
+  tl.fromTo("#g2-scale", { opacity: 0.45, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0);
+  tl.set("#g2-beam", { rotation: 0, transformOrigin: "50% 0%" }, 0);
+  rise("#g2-w1", {{w20}});
+  tl.to("#g2-beam", { rotation: 5, duration: 0.42, ease: "power3.out" }, {{w20}} + 0.04);
+  bin("#g2-o1", {{w21}});
+  rise("#g2-w2", {{w23}});
+  tl.to("#g2-beam", { rotation: 0, duration: 0.5, ease: "power3.inOut" }, {{w23}});
+  window.__timelines["{{ID}}"] = tl;
+  </script>

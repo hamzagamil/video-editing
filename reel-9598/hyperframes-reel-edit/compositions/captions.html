@@ -1,0 +1,124 @@
+<template>
+  <style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/cairo-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/cairo-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:block;src:url('assets/fonts/cairo-arabic-600-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:block;src:url('assets/fonts/cairo-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/cairo-arabic-700-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/cairo-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/cairo-arabic-800-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/cairo-latin-800-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:900;font-display:block;src:url('assets/fonts/cairo-arabic-900-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:900;font-display:block;src:url('assets/fonts/cairo-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+#root { position:absolute; inset:0; pointer-events:none; }
+#root .cg { position:absolute; left:0; right:0; top:1292px; text-align:center; direction:rtl;
+  font-family:'Cairo', sans-serif; font-weight:800; line-height:1.18; color:#FFFDF8; overflow:visible; }
+#root .ci { position:relative; isolation:isolate; display:inline-block; max-width:900px; padding:0 34px; }
+#root .ci::before { content:""; position:absolute; left:-70px; right:-70px; top:-34px; bottom:-30px; z-index:0;
+  background: radial-gradient(closest-side, rgba(14,10,10,.70) 0%, rgba(14,10,10,.58) 52%, rgba(14,10,10,.26) 80%, rgba(14,10,10,0) 100%); }
+#root .cw { display:inline-block; opacity:.55; position:relative; z-index:1;
+  text-shadow: 0 2px 3px rgba(12,8,8,.5), 0 0 14px rgba(12,8,8,.35); }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920" lang="ar" dir="rtl">
+    <div id="c01" class="cg clip" data-start="0.125" data-duration="0.5833" data-track-index="0" style="font-size:88px"><div id="c01-in" class="ci"><span id="c01-w2" class="cw">حاجة</span> <span id="c01-w3" class="cw">سريعة</span> <span id="c01-w4" class="cw">على</span></div></div>
+    <div id="c02" class="cg clip" data-start="3.25" data-duration="0.9583" data-track-index="0" style="font-size:88px"><div id="c02-in" class="ci"><span id="c02-w9" class="cw">الواحد</span> <span id="c02-w10" class="cw">كان</span> <span id="c02-w11" class="cw">بيتفرج</span></div></div>
+    <div id="c03" class="cg clip" data-start="4.2083" data-duration="1.75" data-track-index="0" style="font-size:88px"><div id="c03-in" class="ci"><span id="c03-w12" class="cw">وهو</span> <span id="c03-w13" class="cw">مش</span> <span id="c03-w14" class="cw hl-o">بالع</span></div></div>
+    <div id="c04" class="cg clip" data-start="5.9583" data-duration="0.625" data-track-index="0" style="font-size:88px"><div id="c04-in" class="ci"><span id="c04-w15" class="cw">ليه</span> <span id="c04-w16" class="cw">وكده.</span></div></div>
+    <div id="c05" class="cg clip" data-start="9.2083" data-duration="0.6667" data-track-index="0" style="font-size:88px"><div id="c05-in" class="ci"><span id="c05-w26" class="cw">مش</span> <span id="c05-w27" class="cw">ده…</span></div></div>
+    <div id="c06" class="cg clip" data-start="9.875" data-duration="0.6667" data-track-index="0" style="font-size:88px"><div id="c06-in" class="ci"><span id="c06-w28" class="cw">مش</span> <span id="c06-w29" class="cw">دي</span> <span id="c06-w30" class="cw">البطولة</span></div></div>
+    <div id="c07" class="cg clip" data-start="10.5417" data-duration="0.875" data-track-index="0" style="font-size:88px"><div id="c07-in" class="ci"><span id="c07-w31" class="cw">بتاعتك</span> <span id="c07-w32" class="cw">يا</span> <span id="c07-w33" class="cw hl-o">أهلي.</span></div></div>
+    <div id="c08" class="cg clip" data-start="13.5" data-duration="0.9167" data-track-index="0" style="font-size:88px"><div id="c08-in" class="ci"><span id="c08-w41" class="cw">يعني</span> <span id="c08-w42" class="cw">كان</span> <span id="c08-w43" class="cw">أنا</span></div></div>
+    <div id="c09" class="cg clip" data-start="14.4167" data-duration="0.8333" data-track-index="0" style="font-size:88px"><div id="c09-in" class="ci"><span id="c09-w44" class="cw">قاعد</span> <span id="c09-w45" class="cw">أتفرج:</span></div></div>
+    <div id="c10" class="cg clip" data-start="19.875" data-duration="0.625" data-track-index="0" style="font-size:88px"><div id="c10-in" class="ci"><span id="c10-w56" class="cw">يا</span> <span id="c10-w57" class="cw">ريت</span> <span id="c10-w58" class="cw">بنقول</span></div></div>
+    <div id="c11" class="cg clip" data-start="20.5" data-duration="0.7917" data-track-index="0" style="font-size:88px"><div id="c11-in" class="ci"><span id="c11-w59" class="cw">درجة</span> <span id="c11-w60" class="cw hl-o">تانية.</span></div></div>
+    <div id="c12" class="cg clip" data-start="21.2917" data-duration="1.7916" data-track-index="0" style="font-size:88px"><div id="c12-in" class="ci"><span id="c12-w61" class="cw">أنا</span> <span id="c12-w62" class="cw">مش</span> <span id="c12-w63" class="cw">متقبل</span></div></div>
+    <div id="c13" class="cg clip" data-start="23.0833" data-duration="1.8334" data-track-index="0" style="font-size:88px"><div id="c13-in" class="ci"><span id="c13-w64" class="cw hl-o">مكانة</span> <span id="c13-w65" class="cw">الأهلي</span> <span id="c13-w66" class="cw">دي.</span></div></div>
+    <div id="c14" class="cg clip" data-start="24.9167" data-duration="0.625" data-track-index="0" style="font-size:88px"><div id="c14-in" class="ci"><span id="c14-w67" class="cw">الأهلي</span> <span id="c14-w68" class="cw">لازم</span></div></div>
+    <div id="c15" class="cg clip" data-start="25.5417" data-duration="0.9166" data-track-index="0" style="font-size:88px"><div id="c15-in" class="ci"><span id="c15-w69" class="cw">سريعًا</span> <span id="c15-w70" class="cw">يرجع</span></div></div>
+    <div id="c16" class="cg clip" data-start="26.4583" data-duration="1.1667" data-track-index="0" style="font-size:88px"><div id="c16-in" class="ci"><span id="c16-w71" class="cw">آه</span> <span id="c16-w72" class="cw hl-o">لمكانته.</span></div></div>
+    <div id="c17" class="cg clip" data-start="30.0417" data-duration="1.2083" data-track-index="0" style="font-size:88px"><div id="c17-in" class="ci"><span id="c17-w86" class="cw">لكن</span> <span id="c17-w87" class="cw">هو</span> <span id="c17-w88" class="cw hl-t">مبروك.</span></div></div>
+    <div id="c18" class="cg clip" data-start="31.25" data-duration="2.875" data-track-index="0" style="font-size:87px"><div id="c18-in" class="ci"><span id="c18-w89" class="cw">والواحد</span> <span id="c18-w90" class="cw">يحاول</span> <span id="c18-w91" class="cw hl-o">يتقبل</span></div></div>
+    <div id="c19" class="cg clip" data-start="37.125" data-duration="0.8333" data-track-index="0" style="font-size:88px"><div id="c19-in" class="ci"><span id="c19-w98" class="cw">لكن</span> <span id="c19-w99" class="cw">ما عنديش</span></div></div>
+    <div id="c20" class="cg clip" data-start="37.9583" data-duration="0.4584" data-track-index="0" style="font-size:88px"><div id="c20-in" class="ci"><span id="c20-w100" class="cw">حاجة</span> <span id="c20-w101" class="cw">أقولها</span></div></div>
+    <div id="c21" class="cg clip" data-start="38.4167" data-duration="1.0833" data-track-index="0" style="font-size:88px"><div id="c21-in" class="ci"><span id="c21-w102" class="cw">غير</span> <span id="c21-w103" class="cw hl-o">إني</span></div></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#c01-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 0.125);
+  tl.fromTo("#c01-w2", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 0.125);
+  tl.fromTo("#c01-w3", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 0.375);
+  tl.fromTo("#c01-w4", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 0.735);
+  tl.fromTo("#c02-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 3.25);
+  tl.fromTo("#c02-w9", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 3.282);
+  tl.fromTo("#c02-w10", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 3.582);
+  tl.fromTo("#c02-w11", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 3.682);
+  tl.fromTo("#c03-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 4.2083);
+  tl.fromTo("#c03-w12", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 4.262);
+  tl.fromTo("#c03-w13", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 5.353);
+  tl.fromTo("#c03-w14", {opacity:0.5, color:"#FFFDF8"}, {opacity:1, duration:0.083, ease:"none", color:"#FF8A3D"}, 5.653);
+  tl.fromTo("#c04-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 5.9583);
+  tl.fromTo("#c04-w15", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 5.993);
+  tl.fromTo("#c04-w16", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 6.173);
+  tl.fromTo("#c05-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 9.2083);
+  tl.fromTo("#c05-w26", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 9.252);
+  tl.fromTo("#c05-w27", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 9.432);
+  tl.fromTo("#c06-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 9.875);
+  tl.fromTo("#c06-w28", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 9.902);
+  tl.fromTo("#c06-w29", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 10.042);
+  tl.fromTo("#c06-w30", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 10.162);
+  tl.fromTo("#c07-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 10.5417);
+  tl.fromTo("#c07-w31", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 10.582);
+  tl.fromTo("#c07-w32", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 11.022);
+  tl.fromTo("#c07-w33", {opacity:0.5, color:"#FFFDF8"}, {opacity:1, duration:0.083, ease:"none", color:"#FF8A3D"}, 11.382);
+  tl.fromTo("#c08-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 13.5);
+  tl.fromTo("#c08-w41", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 13.53);
+  tl.fromTo("#c08-w42", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 13.95);
+  tl.fromTo("#c08-w43", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 14.33);
+  tl.fromTo("#c09-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 14.4167);
+  tl.fromTo("#c09-w44", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 14.47);
+  tl.fromTo("#c09-w45", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 14.61);
+  tl.fromTo("#c10-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 19.875);
+  tl.fromTo("#c10-w56", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 19.92);
+  tl.fromTo("#c10-w57", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 20.02);
+  tl.fromTo("#c10-w58", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 20.24);
+  tl.fromTo("#c11-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 20.5);
+  tl.fromTo("#c11-w59", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 20.54);
+  tl.fromTo("#c11-w60", {opacity:0.5, color:"#FFFDF8"}, {opacity:1, duration:0.083, ease:"none", color:"#FF8A3D"}, 20.86);
+  tl.fromTo("#c12-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 21.2917);
+  tl.fromTo("#c12-w61", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 21.347);
+  tl.fromTo("#c12-w62", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 21.927);
+  tl.fromTo("#c12-w63", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 22.407);
+  tl.fromTo("#c13-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 23.0833);
+  tl.fromTo("#c13-w64", {opacity:0.5, color:"#FFFDF8"}, {opacity:1, duration:0.083, ease:"none", color:"#FF8A3D"}, 23.127);
+  tl.fromTo("#c13-w65", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 24.067);
+  tl.fromTo("#c13-w66", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 24.447);
+  tl.fromTo("#c14-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 24.9167);
+  tl.fromTo("#c14-w67", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 24.942);
+  tl.fromTo("#c14-w68", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 25.262);
+  tl.fromTo("#c15-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 25.5417);
+  tl.fromTo("#c15-w69", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 25.602);
+  tl.fromTo("#c15-w70", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 26.002);
+  tl.fromTo("#c16-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 26.4583);
+  tl.fromTo("#c16-w71", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 26.482);
+  tl.fromTo("#c16-w72", {opacity:0.5, color:"#FFFDF8"}, {opacity:1, duration:0.083, ease:"none", color:"#FF8A3D"}, 27.022);
+  tl.fromTo("#c17-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 30.0417);
+  tl.fromTo("#c17-w86", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 30.068);
+  tl.fromTo("#c17-w87", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 30.168);
+  tl.fromTo("#c17-w88", {opacity:0.5, color:"#FFFDF8"}, {opacity:1, duration:0.083, ease:"none", color:"#62C6CF"}, 30.448);
+  tl.fromTo("#c18-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 31.25);
+  tl.fromTo("#c18-w89", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 31.293);
+  tl.fromTo("#c18-w90", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 31.993);
+  tl.fromTo("#c18-w91", {opacity:0.5, color:"#FFFDF8"}, {opacity:1, duration:0.083, ease:"none", color:"#FF8A3D"}, 32.493);
+  tl.fromTo("#c19-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 37.125);
+  tl.fromTo("#c19-w98", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 37.173);
+  tl.fromTo("#c19-w99", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 37.413);
+  tl.fromTo("#c20-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 37.9583);
+  tl.fromTo("#c20-w100", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 37.978);
+  tl.fromTo("#c20-w101", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 38.158);
+  tl.fromTo("#c21-in", {opacity:0, y:14}, {opacity:1, y:0, duration:0.125, ease:"power2.out"}, 38.4167);
+  tl.fromTo("#c21-w102", {opacity:0.5}, {opacity:1, duration:0.083, ease:"none"}, 38.438);
+  tl.fromTo("#c21-w103", {opacity:0.5, color:"#FFFDF8"}, {opacity:1, duration:0.083, ease:"none", color:"#FF8A3D"}, 38.758);
+  window.__timelines["captions"] = tl;
+  </script>
+</template>

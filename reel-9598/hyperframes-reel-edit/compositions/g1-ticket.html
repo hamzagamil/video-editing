@@ -1,0 +1,77 @@
+<template>
+  <style>
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/cairo-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/cairo-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:block;src:url('assets/fonts/cairo-arabic-600-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:block;src:url('assets/fonts/cairo-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/cairo-arabic-700-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:block;src:url('assets/fonts/cairo-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/cairo-arabic-800-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:block;src:url('assets/fonts/cairo-latin-800-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:900;font-display:block;src:url('assets/fonts/cairo-arabic-900-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:900;font-display:block;src:url('assets/fonts/cairo-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+#root { position:absolute; inset:0; overflow:hidden; direction:rtl;   --paper:#E9E0D3; --paper-dark:#D4C8B8; --paper-light:#F6F0E7; --cream:#FFFDF7;  --ink:#1B1D1E; --ink-soft:#3A3D3E; --accent-warm:#E66A21; --accent-warm-dark:#C85218;  --accent-cool:#2A8791; --accent-cool-dark:#216A72; --accent-gold:#D8A44A;
+  background: radial-gradient(120% 85% at 50% 30%, #F6F0E7 0%, #E9E0D3 56%, #DACDBB 100%);
+  font-family:'Cairo', sans-serif; color:var(--ink); }
+#root .sheet { position:absolute; inset:46px; border:2px solid rgba(27,29,30,.09); border-radius:4px; }
+#root .kicker { position:absolute; left:80px; right:80px; text-align:center; font-weight:700;
+  font-size:52px; line-height:1.3; color:var(--ink-soft); }
+#root .hero { position:absolute; left:70px; right:70px; text-align:center; font-weight:900;
+  line-height:1.12; color:var(--ink); }
+#root .mask { display:inline-block; overflow:hidden; padding:0.2em 0.06em 0.36em; margin:-0.1em -0.06em -0.2em; vertical-align:top; }
+#root .mask > .in { display:block; }
+#root .w { display:inline-block; }
+#root .warm { color:var(--accent-warm-dark); }
+#root .cool { color:var(--accent-cool-dark); }
+#root svg { position:absolute; overflow:visible; }
+
+#g1-k { top: 330px; font-size: 64px; font-weight: 800; }
+#g1-h { top: 410px; font-size: 206px; }
+#g1-ticket { position:absolute; left:120px; top:780px; width:800px; height:380px; }
+#g1-day { position:absolute; left:40px; top:118px; width:470px; text-align:center; font:900 128px/1.1 'Cairo',sans-serif; color:var(--ink); }
+#g1-stamp { position:absolute; right:52px; top:96px; width:150px; height:150px; }
+#g1-tail { top: 1196px; font-size: 60px; font-weight: 800; }
+
+  </style>
+  <div id="root" data-composition-id="g1" data-width="1080" data-height="1920" data-duration="2.5" lang="ar" dir="rtl">
+    <div class="sheet" aria-hidden="true"></div>
+<div id="g1-k" class="kicker"><span class="mask"><span id="g1-k1" class="in">على الماتش</span></span></div>
+    <div id="g1-h" class="hero"><span class="mask"><span id="g1-h1" class="in">الأهلي</span></span></div>
+    <div id="g1-ticket">
+      <svg viewBox="0 0 800 380" width="800" height="380" aria-hidden="true" style="left:0;top:0"><g transform="translate(800 0) scale(-1 1)">
+        <path id="g1-shape" d="M24 0 H776 A24 24 0 0 0 800 24 V160 A30 30 0 0 0 800 220 V356 A24 24 0 0 0 776 380 H24 A24 24 0 0 0 0 356 V220 A30 30 0 0 0 0 160 V24 A24 24 0 0 0 24 0 Z" fill="#FFFDF7" stroke="#1B1D1E" stroke-width="5" />
+        <path id="g1-perf" d="M262 26 V354" stroke="#1B1D1E" stroke-width="4" stroke-dasharray="4 14" stroke-linecap="round" fill="none" opacity=".55" />
+        <g id="g1-bars" fill="#1B1D1E">
+          <rect x="60" y="290" width="6" height="56" /><rect x="74" y="290" width="12" height="56" /><rect x="94" y="290" width="4" height="56" />
+          <rect x="106" y="290" width="10" height="56" /><rect x="124" y="290" width="6" height="56" /><rect x="138" y="290" width="14" height="56" />
+          <rect x="160" y="290" width="4" height="56" /><rect x="172" y="290" width="8" height="56" /><rect x="188" y="290" width="6" height="56" />
+        </g></g>
+      </svg>
+      <svg id="g1-stamp" viewBox="0 0 150 150" width="150" height="150" aria-hidden="true">
+        <circle id="g1-ring" cx="75" cy="75" r="62" fill="none" stroke="#E66A21" stroke-width="8" />
+        <circle cx="75" cy="75" r="40" fill="#E66A21" />
+      </svg>
+      <div id="g1-day"><span class="mask"><span id="g1-d1" class="in">النهارده</span></span></div>
+    </div>
+    <div id="g1-tail" class="kicker"><span id="g1-t1" class="w">بصراحة…</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  const rise = (s, t, d = 0.34) => tl.fromTo(s, t < 0.06 ? { yPercent: 40, opacity: 0.5 } : { yPercent: 108, opacity: 0 }, { yPercent: 0, opacity: 1, duration: d, ease: "expo.out" }, t);
+  const bin = (s, t, d = 0.17) => tl.fromTo(s, t < 0.06 ? { opacity: 0.5, filter: "blur(4px)" } : { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+  const draw = (s, t, d = 0.4, ease = "power2.inOut") => {
+    document.querySelectorAll(s).forEach((p) => {
+      const L = Math.ceil(p.getTotalLength());
+      tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: t < 0.06 ? L * 0.6 : L }, { strokeDashoffset: 0, duration: d, ease }, t);
+    });
+  };
+  rise("#g1-k1", 0);
+  tl.fromTo("#g1-ticket", { opacity: 0.4, y: 60, rotation: -5, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, rotation: -2, duration: 0.5, ease: "expo.out" }, 0);
+  rise("#g1-h1", 0.367, 0.38);
+  rise("#g1-d1", 0.767);
+  tl.fromTo("#g1-stamp", { scale: 1.6, opacity: 0, rotation: -20, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, rotation: 0, duration: 0.22, ease: "power4.out" }, 0.767 + 0.08);
+  bin("#g1-t1", 1.59, 0.2);
+  window.__timelines["g1"] = tl;
+  </script>
+</template>

@@ -9,3 +9,10 @@ node_modules/
 hyperframes-reel-edit/work/
 hyperframes-reel-edit/.media/audio/
 __pycache__/
+# reel-9598: keep the small analysis JSON, drop audio/video/whisper intermediates
+reel-9598/hyperframes-reel-edit/work/*
+!reel-9598/hyperframes-reel-edit/work/pauses.json
+!reel-9598/hyperframes-reel-edit/work/transcript_full.json
+!reel-9598/hyperframes-reel-edit/work/wh_clean_onsets.json
+*.safetensors
+*.bin
