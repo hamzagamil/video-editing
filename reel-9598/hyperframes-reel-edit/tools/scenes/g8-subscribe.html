@@ -1,0 +1,95 @@
+<!--STYLE-->
+#root { background: radial-gradient(110% 70% at 50% 40%, #1B1B1B 0%, #0D0D0D 60%, #060606 100%); color:#FFFFFF; }
+#root .sheet { display:none; }
+#g8-glow { position:absolute; left:-330px; right:-150px; top:440px; height:820px;
+  background: radial-gradient(closest-side, rgba(198,255,0,.15), rgba(198,255,0,0)); }
+#root #g8-k { top: 332px; left:140px; right:300px; font-size: 136px; color:#FFFFFF; }
+#root #g8-s { top: 518px; left:120px; right:300px; font-size: 50px; font-weight: 800; color:#FFFFFF; white-space:nowrap; }
+#g8-s b { color:#C6FF00; font-family:'Bebas Neue', sans-serif; font-weight:400; font-size:1.3em; letter-spacing:2px; }
+.g8-btn { position:absolute; left:150px; width:600px; height:130px; border-radius:65px; box-sizing:border-box;
+  display:flex; flex-direction:row; align-items:center; justify-content:center; gap:24px;
+  font-family:'Bebas Neue', sans-serif; font-weight:400; font-size:84px; letter-spacing:3px; line-height:1; direction:ltr; }
+.g8-btn .lbl { position:relative; z-index:2; padding-top:8px; }
+#root .g8-btn svg { position:relative; z-index:2; width:72px; height:72px; flex:none; }
+#g8-like { top: 628px; border:6px solid #FFFFFF; color:#FFFFFF; }
+#g8-like-fill { position:absolute; inset:-6px; border-radius:65px; background:#C6FF00; opacity:0; z-index:1; }
+#g8-sub { top: 784px; background:#C6FF00; color:#0D0D0D; }
+.g8-rip { position:absolute; left:50%; top:50%; width:130px; height:130px; margin:-65px 0 0 -65px; border-radius:50%;
+  background:#FFFFFF; opacity:0; z-index:3; }
+#root #g8-pre { top: 936px; left:120px; right:300px; font-size: 46px; font-weight: 700; color: rgba(255,255,255,.78); }
+#g8-brand { position:absolute; left:120px; width:660px; top:1012px; height:150px; display:flex; flex-direction:row;
+  align-items:center; justify-content:center; gap:24px; direction:ltr; }
+#root #g8-logo { position:relative; width:140px; height:140px; flex:none; }
+#g8-name { font-family:'Bebas Neue', sans-serif; font-size:128px; line-height:1; color:#FFFFFF; letter-spacing:2px;
+  padding-top:10px; }
+#g8-n1 > span { color:#C6FF00; }
+#g8-handle { position:absolute; left:120px; width:660px; top:1170px; text-align:center; direction:ltr;
+  font-family:'Bebas Neue', sans-serif; font-size:58px; letter-spacing:4px; color:#C6FF00; }
+<!--/STYLE-->
+    <div id="g8-glow"></div>
+    <div id="g8-k" class="hero"><span class="mask"><span id="g8-k1" class="in">متنسوش</span></span></div>
+    <div id="g8-s" class="kicker"><span id="g8-s1" class="w">تعملوا <b>LIKE</b> و <b>SUBSCRIBE</b></span></div>
+    <div id="g8-like" class="g8-btn">
+      <div id="g8-like-fill"></div>
+      <svg id="g8-thumb" viewBox="0 0 24 24" aria-hidden="true"><path id="g8-thumb-p" fill="#FFFFFF" d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+      <span id="g8-like-l" class="lbl">LIKE</span>
+      <div id="g8-rip1" class="g8-rip"></div>
+    </div>
+    <div id="g8-sub" class="g8-btn">
+      <svg id="g8-bell" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0D0D0D" d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+      <span id="g8-sub-l" class="lbl">SUBSCRIBE</span>
+      <div id="g8-rip2" class="g8-rip"></div>
+    </div>
+    <div id="g8-pre" class="kicker"><span id="g8-p1" class="w">للقناة</span></div>
+    <div id="g8-brand">
+      <svg id="g8-logo" viewBox="0 0 180 180" aria-hidden="true">
+        <g id="g8-trail" stroke="#C6FF00" stroke-width="7" stroke-linecap="round">
+          <path class="g8-tr" d="M-6 64 H-58" /><path class="g8-tr" d="M-12 90 H-84" /><path class="g8-tr" d="M-6 116 H-58" />
+        </g>
+        <circle cx="90" cy="90" r="84" fill="#0D0D0D" />
+        <circle id="g8-ring" cx="90" cy="90" r="80" fill="none" stroke="#C6FF00" stroke-width="9" stroke-dasharray="58 26" />
+        <text x="90" y="122" text-anchor="middle" font-family="Bebas Neue" font-size="96" fill="#FFFFFF" letter-spacing="2">SK</text>
+      </svg>
+      <div id="g8-name" class="mask"><span id="g8-n1" class="in">Spin <span>Kora</span></span></div>
+    </div>
+    <div id="g8-handle"><span id="g8-h1" class="w">@SpinKora</span></div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  const rise = (s, t, d = 0.34) => tl.fromTo(s, t < 0.06 ? { yPercent: 40, opacity: 0.5 } : { yPercent: 108, opacity: 0 }, { yPercent: 0, opacity: 1, duration: d, ease: "expo.out" }, t);
+  const bin = (s, t, d = 0.17) => tl.fromTo(s, t < 0.06 ? { opacity: 0.5, filter: "blur(4px)" } : { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "power2.out" }, t);
+  const draw = (s, t, d = 0.4, ease = "power2.inOut") => {
+    document.querySelectorAll(s).forEach((p) => {
+      const L = Math.ceil(p.getTotalLength());
+      tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: t < 0.06 ? L * 0.6 : L }, { strokeDashoffset: 0, duration: d, ease }, t);
+    });
+  };
+  tl.fromTo("#g8-glow", { opacity: 0.3 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0);
+  rise("#g8-k1", 0, 0.4);
+  bin("#g8-s1", 0.12, 0.22);
+  tl.fromTo("#g8-like", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, 0.3);
+  tl.fromTo("#g8-sub", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.42, ease: "expo.out" }, 0.42);
+  // like tap
+  tl.fromTo("#g8-rip1", { scale: 0.2, opacity: 0.55 }, { scale: 3.4, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, 0.75);
+  tl.fromTo("#g8-like", { scale: 1 }, { scale: 0.93, duration: 0.07, yoyo: true, repeat: 1, ease: "power2.out" }, 0.75);
+  tl.to("#g8-like-fill", { opacity: 1, duration: 0.1, ease: "none" }, 0.77);
+  tl.to("#g8-like", { color: "#0D0D0D", borderColor: "#C6FF00", duration: 0.1, ease: "none" }, 0.77);
+  tl.to("#g8-thumb-p", { fill: "#0D0D0D", duration: 0.1, ease: "none" }, 0.77);
+  tl.fromTo("#g8-thumb", { rotation: -24, scale: 1.25, transformOrigin: "50% 80%" }, { rotation: 0, scale: 1, duration: 0.45, ease: "back.out(3)", immediateRender: false }, 0.77);
+  // subscribe tap + bell
+  tl.fromTo("#g8-rip2", { scale: 0.2, opacity: 0.6 }, { scale: 3.4, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, 1.1);
+  tl.fromTo("#g8-sub", { scale: 1 }, { scale: 0.93, duration: 0.07, yoyo: true, repeat: 1, ease: "power2.out" }, 1.1);
+  tl.set("#g8-bell", { transformOrigin: "50% 10%" }, 0);
+  tl.to("#g8-bell", { rotation: 16, duration: 0.07, ease: "power1.out" }, 1.25);
+  tl.to("#g8-bell", { rotation: -14, duration: 0.1, ease: "power1.inOut" }, 1.32);
+  tl.to("#g8-bell", { rotation: 10, duration: 0.1, ease: "power1.inOut" }, 1.42);
+  tl.to("#g8-bell", { rotation: -6, duration: 0.09, ease: "power1.inOut" }, 1.52);
+  tl.to("#g8-bell", { rotation: 0, duration: 0.09, ease: "power1.out" }, 1.61);
+  // brand
+  bin("#g8-p1", 1.3, 0.2);
+  tl.fromTo("#g8-logo", { opacity: 0, scale: 0.55, x: 60, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, x: 0, duration: 0.42, ease: "back.out(2.2)" }, 1.42);
+  tl.fromTo("#g8-ring", { rotation: 0, svgOrigin: "90 90" }, { rotation: 420, duration: {{D}} - 1.42, ease: "power1.out" }, 1.42);
+  draw(".g8-tr", 1.5, 0.32, "power3.out");
+  rise("#g8-n1", 1.5, 0.38);
+  bin("#g8-h1", 1.66, 0.22);
+  window.__timelines["{{ID}}"] = tl;
+  </script>

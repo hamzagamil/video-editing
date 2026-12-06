@@ -27,8 +27,10 @@ def ws(n, d=0.0):
 def we(n, d=0.0):
     return f(W[n]["end"] + d)
 
-HOLD = 15 / FPS                        # CTA card holds 15 frames after the last word
-TOTAL = f(SPEECH_END + HOLD)
+HOLD = 12 / FPS                        # "مش مبسوط" card holds 12 frames after the last word
+CTA_END = f(SPEECH_END + HOLD)
+END_CARD = 90 / FPS                    # Spin Kora like & subscribe end card (3.75 s, no speech)
+TOTAL = f(CTA_END + END_CARD)
 
 # ---------------------------------------------------------------- scenes (output seconds)
 SCENES = [
@@ -39,14 +41,15 @@ SCENES = [
     ("g4", "g4-tiers.html", ws(46, -0.04), ws(56, -0.04), "Confederation = second tier"),
     ("g5", "g5-measure.html", ws(80, -0.04), ws(86, -0.06), "Measured by league or champions"),
     ("g6", "g6-bracket.html", ws(92, -0.04), ws(98, -0.04), "Ahly in the Confederation"),
-    ("g7", "g7-cta.html", ws(104, -0.02), TOTAL, "CTA: not happy"),
+    ("g7", "g7-cta.html", ws(104, -0.02), CTA_END, "CTA: not happy"),
+    ("g8", "g8-subscribe.html", CTA_END, TOTAL, "End card: like & subscribe, Spin Kora"),
 ]
 
 # ---------------------------------------------------------------- crop states (A-roll)
 # (output time, scale) — scale of the camera wrapper; origin sits near the chin so a punch
 # pushes the empty car ceiling out of frame and keeps eyes and mouth clear of the captions.
 def a_starts():
-    return [e for _, _, _, e, _ in SCENES[:-1]]
+    return [e for _, _, _, e, _ in SCENES[:-2]]
 AS = a_starts()
 CROP = [
     (AS[0], 1.08),          # A1 "الواحد كان بيتفرج…"
@@ -79,18 +82,46 @@ CAPTION_GROUPS = [
     [98, 99], [100, 101], [102, 103],
 ]
 
-SFX = [  # id, file, scene, word id (time) or scene offset, volume
-    ("sfx-ticket", "assets/sfx/click-soft.mp3", ("w", 7, 0.0), 0.20),
-    ("sfx-tier", "assets/sfx/click-soft.mp3", ("w", 46, 0.12), 0.18),
-    ("sfx-plinth", "assets/sfx/click-soft.mp3", ("w", 85, 0.0), 0.18),
-    ("sfx-cta", "assets/sfx/pop.mp3", ("s", "g7", 0.42), 0.14),
+# Sound design. Every entry is aligned on the file's measured transient peak so the hit lands
+# on the visual beat: start = hit - peak. hit = ("w", word, offset) | ("s", scene, offset) | ("t", sec)
+SFX_FILES = {  # file: (peak s, default play length s)
+    "whoosh-short": (0.165, 0.40), "impact-bass-1": (0.076, 1.20), "pop": (0.122, 0.30),
+    "click": (0.075, 0.22), "ping": (0.328, 0.80), "sparkle": (0.030, 1.10),
+    "error": (0.741, 0.95), "typing": (0.450, 1.00), "notification": (0.233, 1.15),
+}
+SFX = [  # id, file, hit, volume
+    ("sfx-open", "impact-bass-1", ("t", 0.076), 0.16),
+    *[(f"sfx-in-{g}", "whoosh-short", ("s", g, 0.0), 0.42) for g in ("g1", "g2", "g3", "g4", "g5", "g6", "g7")],
+    ("sfx-in-g8", "whoosh-short", ("s", "g8", 0.0), 0.75),
+    ("sfx-stamp", "pop", ("w", 7, 0.20), 0.55),                 # G1 stamp lands on "النهارده"
+    ("sfx-tilt", "click", ("w", 20, 0.08), 0.60),               # G2 beam tips on "وحش"
+    ("sfx-level", "click", ("w", 23, 0.16), 0.50),              #    and levels on "حلو"
+    ("sfx-punch1", "impact-bass-1", ("w", 28, -0.04), 0.14),    # A2 punch-in
+    ("sfx-mark", "whoosh-short", ("w", 38, 0.18), 0.22),        # G3 marker slides
+    ("sfx-level3", "pop", ("w", 40, 0.10), 0.45),               #    "مستواك"
+    ("sfx-slam", "impact-bass-1", ("w", 54, 0.34), 0.30),       # G4 card slams onto step 2
+    ("sfx-buzz", "error", ("w", 55, 0.25), 0.80),               #    "درجة تانية" buzzer
+    ("sfx-punch2", "impact-bass-1", ("w", 64, -0.04), 0.14),    # A4 punch-in
+    ("sfx-cup1", "ping", ("w", 83, 0.0), 0.35),                 # G5 league cup
+    ("sfx-cup2", "sparkle", ("w", 85, 0.0), 0.18),              #    champions cup
+    ("sfx-row", "whoosh-short", ("w", 95, 0.06), 0.30),         # G6 Ahly row slides in
+    ("sfx-conf", "impact-bass-1", ("w", 97, 0.05), 0.22),       #    "الكونفدرالية"
+    ("sfx-punch3", "impact-bass-1", ("w", 102, -0.04), 0.14),   # A6 punch-in
+    ("sfx-mabsout", "pop", ("w", 105, 0.10), 0.50),             # G7 "مبسوط"
+    ("sfx-type", "typing", ("w", 105, 0.24), 0.25),             #    "اكتب رأيك"
+    ("sfx-like", "pop", ("s", "g8", 0.77), 0.95),               # G8 like tap
+    ("sfx-sub", "click", ("s", "g8", 1.10), 0.70),              #    subscribe tap
+    ("sfx-bell", "notification", ("s", "g8", 1.27), 0.40),      #    bell rings
+    ("sfx-brand", "impact-bass-1", ("s", "g8", 1.50), 0.28),    #    Spin Kora mark lands
+    ("sfx-shine", "sparkle", ("s", "g8", 1.66), 0.14),
 ]
 
 AR = ("U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,"
       "U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC")
 LA = ("U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,"
       "U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD")
-FONT_CSS = ""
+FONT_CSS = ("@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:block;"
+            "src:url('assets/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');}\n")
 for wt in (400, 600, 700, 800, 900):
     FONT_CSS += (f"@font-face{{font-family:'Cairo';font-style:normal;font-weight:{wt};font-display:block;"
                  f"src:url('assets/fonts/cairo-arabic-{wt}-normal.woff2') format('woff2');unicode-range:{AR};}}\n")
@@ -240,9 +271,15 @@ def render_root(sfx_times):
             f'data-start="{s}" data-duration="{round(e - s, 4)}" data-track-index="2" data-track-kind="graphics" '
             f'data-width="1080" data-height="1920" title="{label}"></div>')
     sfx = []
-    for (sid, file, _, vol), t in zip(SFX, sfx_times):
-        sfx.append(f'      <audio id="{sid}" class="clip" src="{file}" data-start="{t}" data-duration="0.36" '
-                   f'data-volume="{vol}" data-track-index="4"></audio>')
+    lanes = []  # layered hits overlap on purpose: pack them onto separate audio lanes (tracks 4+)
+    for (sid, name, _, vol), t in sorted(zip(SFX, sfx_times), key=lambda x: x[1]):
+        dur = f(min(SFX_FILES[name][1], TOTAL - t))
+        lane = next((i for i, end in enumerate(lanes) if end <= t), None)
+        if lane is None:
+            lanes.append(0.0); lane = len(lanes) - 1
+        lanes[lane] = t + dur
+        sfx.append(f'      <audio id="{sid}" class="clip" src="assets/sfx/{name}.mp3" data-start="{t}" '
+                   f'data-duration="{dur}" data-volume="{vol}" data-track-index="{4 + lane}"></audio>')
     cam = [f'  tl.set(cam, {{ transformOrigin: "{FACE_ORIGIN}", scale: 1, y: 0 }}, 0);',
            f'  tl.fromTo(cam, {{ scale: 1, y: 0 }}, {{ scale: {PUSH_TO}, y: {LIFT[PUSH_TO]}, duration: 0.7, ease: "expo.out" }}, 0);']
     for t, sc in CROP:
@@ -300,8 +337,9 @@ if __name__ == "__main__":
             render_scene(sid, tpl, s, e)
     S = {sid: s for sid, _, s, _, _ in SCENES}
     sfx_times = []
-    for _, _, ref, _ in SFX:
-        sfx_times.append(ws(ref[1], ref[2]) if ref[0] == "w" else f(S[ref[1]] + ref[2]))
+    for _, name, ref, _ in SFX:
+        hit = (W[ref[1]]["start"] + ref[2]) if ref[0] == "w" else (S[ref[1]] + ref[2]) if ref[0] == "s" else ref[1]
+        sfx_times.append(max(0.0, f(hit - SFX_FILES[name][0])))
     render_root(sfx_times)
     groups = render_captions()
     a_total = sum(b - a for a, b in a_windows())

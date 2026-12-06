@@ -6,6 +6,7 @@
     <title>Ahly — not happy (reel)</title>
     <script src="assets/vendor/gsap.min.js"></script>
     <style>
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/cairo-arabic-400-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:block;src:url('assets/fonts/cairo-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 @font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:block;src:url('assets/fonts/cairo-arabic-600-normal.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;}
@@ -32,7 +33,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="41.8333" data-fps="24"
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.4583" data-fps="24"
          data-width="1080" data-height="1920">
       <!-- World A: presenter. Untimed camera wrapper (crop states) around the timed source ranges. -->
       <div id="aroll-cam">
@@ -59,7 +60,7 @@
       </div>
       <!-- Word-timed captions (presenter windows only) -->
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
-           data-start="0" data-duration="39.5" data-track-index="3" data-track-kind="captions"
+           data-start="0" data-duration="41.7083" data-track-index="3" data-track-kind="captions"
            data-width="1080" data-height="1920"></div>
       <!-- World B: full-screen editorial interludes -->
       <div id="g1" class="scene-host" data-composition-id="g1" data-composition-src="compositions/g1-ticket.html" data-start="0.7083" data-duration="2.5" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" title="Hook: today's Ahly match"></div>
@@ -68,12 +69,39 @@
       <div id="g4" class="scene-host" data-composition-id="g4" data-composition-src="compositions/g4-tiers.html" data-start="15.25" data-duration="4.625" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" title="Confederation = second tier"></div>
       <div id="g5" class="scene-host" data-composition-id="g5" data-composition-src="compositions/g5-measure.html" data-start="27.625" data-duration="2.375" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" title="Measured by league or champions"></div>
       <div id="g6" class="scene-host" data-composition-id="g6" data-composition-src="compositions/g6-bracket.html" data-start="34.9167" data-duration="2.2083" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" title="Ahly in the Confederation"></div>
-      <div id="g7" class="scene-host" data-composition-id="g7" data-composition-src="compositions/g7-cta.html" data-start="39.5" data-duration="2.3333" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" title="CTA: not happy"></div>
+      <div id="g7" class="scene-host" data-composition-id="g7" data-composition-src="compositions/g7-cta.html" data-start="39.5" data-duration="2.2083" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" title="CTA: not happy"></div>
+      <div id="g8" class="scene-host" data-composition-id="g8" data-composition-src="compositions/g8-subscribe.html" data-start="41.7083" data-duration="3.75" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" title="End card: like & subscribe, Spin Kora"></div>
       <!-- SFX (bundled HyperFrames/media-use set), well under the dialogue -->
-      <audio id="sfx-ticket" class="clip" src="assets/sfx/click-soft.mp3" data-start="1.4583" data-duration="0.36" data-volume="0.2" data-track-index="4"></audio>
-      <audio id="sfx-tier" class="clip" src="assets/sfx/click-soft.mp3" data-start="15.4167" data-duration="0.36" data-volume="0.18" data-track-index="4"></audio>
-      <audio id="sfx-plinth" class="clip" src="assets/sfx/click-soft.mp3" data-start="29.2917" data-duration="0.36" data-volume="0.18" data-track-index="4"></audio>
-      <audio id="sfx-cta" class="clip" src="assets/sfx/pop.mp3" data-start="39.9167" data-duration="0.36" data-volume="0.14" data-track-index="4"></audio>
+      <audio id="sfx-open" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0.0" data-duration="1.2083" data-volume="0.16" data-track-index="4"></audio>
+      <audio id="sfx-in-g1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="0.5417" data-duration="0.4167" data-volume="0.42" data-track-index="5"></audio>
+      <audio id="sfx-stamp" class="clip" src="assets/sfx/pop.mp3" data-start="1.5417" data-duration="0.2917" data-volume="0.55" data-track-index="4"></audio>
+      <audio id="sfx-in-g2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="6.4167" data-duration="0.4167" data-volume="0.42" data-track-index="4"></audio>
+      <audio id="sfx-tilt" class="clip" src="assets/sfx/click.mp3" data-start="7.5" data-duration="0.2083" data-volume="0.6" data-track-index="4"></audio>
+      <audio id="sfx-level" class="clip" src="assets/sfx/click.mp3" data-start="8.4167" data-duration="0.2083" data-volume="0.5" data-track-index="4"></audio>
+      <audio id="sfx-punch1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="9.7917" data-duration="1.2083" data-volume="0.14" data-track-index="4"></audio>
+      <audio id="sfx-in-g3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="11.25" data-duration="0.4167" data-volume="0.42" data-track-index="4"></audio>
+      <audio id="sfx-mark" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="12.0833" data-duration="0.4167" data-volume="0.22" data-track-index="4"></audio>
+      <audio id="sfx-level3" class="clip" src="assets/sfx/pop.mp3" data-start="12.7083" data-duration="0.2917" data-volume="0.45" data-track-index="4"></audio>
+      <audio id="sfx-in-g4" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="15.0833" data-duration="0.4167" data-volume="0.42" data-track-index="4"></audio>
+      <audio id="sfx-buzz" class="clip" src="assets/sfx/error.mp3" data-start="18.7917" data-duration="0.9583" data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-slam" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="19.2083" data-duration="1.2083" data-volume="0.3" data-track-index="5"></audio>
+      <audio id="sfx-punch2" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="23.0" data-duration="1.2083" data-volume="0.14" data-track-index="4"></audio>
+      <audio id="sfx-in-g5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="27.4583" data-duration="0.4167" data-volume="0.42" data-track-index="4"></audio>
+      <audio id="sfx-cup1" class="clip" src="assets/sfx/ping.mp3" data-start="28.4583" data-duration="0.7917" data-volume="0.35" data-track-index="4"></audio>
+      <audio id="sfx-cup2" class="clip" src="assets/sfx/sparkle.mp3" data-start="29.25" data-duration="1.0833" data-volume="0.18" data-track-index="4"></audio>
+      <audio id="sfx-in-g6" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="34.75" data-duration="0.4167" data-volume="0.42" data-track-index="4"></audio>
+      <audio id="sfx-row" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="35.4167" data-duration="0.4167" data-volume="0.3" data-track-index="4"></audio>
+      <audio id="sfx-conf" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="36.0833" data-duration="1.2083" data-volume="0.22" data-track-index="4"></audio>
+      <audio id="sfx-punch3" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="38.3333" data-duration="1.2083" data-volume="0.14" data-track-index="4"></audio>
+      <audio id="sfx-in-g7" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="39.3333" data-duration="0.4167" data-volume="0.42" data-track-index="5"></audio>
+      <audio id="sfx-type" class="clip" src="assets/sfx/typing.mp3" data-start="39.5" data-duration="1.0" data-volume="0.25" data-track-index="6"></audio>
+      <audio id="sfx-mabsout" class="clip" src="assets/sfx/pop.mp3" data-start="39.7083" data-duration="0.2917" data-volume="0.5" data-track-index="4"></audio>
+      <audio id="sfx-in-g8" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="41.5417" data-duration="0.4167" data-volume="0.75" data-track-index="4"></audio>
+      <audio id="sfx-like" class="clip" src="assets/sfx/pop.mp3" data-start="42.375" data-duration="0.2917" data-volume="0.95" data-track-index="4"></audio>
+      <audio id="sfx-sub" class="clip" src="assets/sfx/click.mp3" data-start="42.75" data-duration="0.2083" data-volume="0.7" data-track-index="4"></audio>
+      <audio id="sfx-bell" class="clip" src="assets/sfx/notification.mp3" data-start="42.75" data-duration="1.1667" data-volume="0.4" data-track-index="5"></audio>
+      <audio id="sfx-brand" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="43.125" data-duration="1.2083" data-volume="0.28" data-track-index="4"></audio>
+      <audio id="sfx-shine" class="clip" src="assets/sfx/sparkle.mp3" data-start="43.3333" data-duration="1.0833" data-volume="0.14" data-track-index="6"></audio>
     </div>
     <script>
   const tl = gsap.timeline({ paused: true });
