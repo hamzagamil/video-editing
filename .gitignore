@@ -16,3 +16,7 @@ reel-9598/hyperframes-reel-edit/work/*
 !reel-9598/hyperframes-reel-edit/work/wh_clean_onsets.json
 *.safetensors
 *.bin
+# HyperFrames render temp dirs
+reel-9598/hyperframes-reel-edit/work-*/
+*.hf-transaction-*/
+reel-9598/hyperframes-reel-edit/renders/
