@@ -35,10 +35,9 @@ def ts(s):
 REELS = {
     "smash": {
         "cuts": [
-            ("smash", "6:28.10", "6:30.00", 1.0),   # HOOK: open the burger, cheesy patties
+            ("smash", "5:33.40", "5:35.60", 1.0, (1.12, 0.55, 0.5)),   # HOOK: melty double-cheese stack on the spatula
             ("smash", "0:17.50", "0:20.00", 1.5),   # balls go on the griddle
             ("smash", "1:10.25", "1:13.75", 1.25),  # the one clean SMASH + reveal (frozen struggle cut)
-            ("smash", "2:32.25", "2:35.00", 1.25),  # crust forming
             ("smash", "3:41.50", "3:44.00", 1.25),  # sizzling, browned
             ("smash", "4:41.75", "4:43.75", 1.0),   # cheese slice on
             ("smash", "4:51.00", "4:54.00", 1.5),   # cheese melting on both
@@ -47,16 +46,16 @@ REELS = {
             ("smash", "5:26.00", "5:27.75", 1.0),   # lettuce
             ("smash", "5:30.00", "5:33.50", 1.25),  # cheesy stack on the spatula
             ("smash", "5:49.50", "5:54.00", 1.75),  # ketchup swirl on top bun
-            ("smash", "6:24.50", "6:30.00", 1.25),  # pick it up, open it
+            ("smash", "6:26.50", "6:30.00", 1.25),  # pick it up, open it
             ("smash", "6:30.00", "6:36.00", 1.4),   # cheese pull close-up
         ],
         "denoise": True,
         "overlays": [
             {"id": "title", "type": "title", "kicker": "دبل تشيز", "text": "سماش برجر", "sub": "على الصاج 🔥", "top": 300, "cut": 0, "dur": "cut"},
             {"id": "l_smash", "type": "label", "text": "سماش 💥", "top": 1240, "cut": 2},
-            {"id": "l_cheese", "type": "label", "text": "شيدر سايح 🧀", "top": 1240, "cut": 6},
-            {"id": "l_bun", "type": "label", "text": "عيش محمّص وصوص", "top": 1240, "cut": 8},
-            {"id": "cta", "type": "cta", "text": "اطلبه دلوقتي", "sub": "🍔 سماش برجر", "top": 300, "cut": 13},
+            {"id": "l_cheese", "type": "label", "text": "شيدر سايح 🧀", "top": 1240, "cut": 5},
+            {"id": "l_bun", "type": "label", "text": "عيش محمّص وصوص", "top": 1240, "cut": 7},
+            {"id": "cta", "type": "cta", "text": "اطلبه دلوقتي", "sub": "🍔 سماش برجر", "top": 300, "cut": 12},
         ],
     },
     "twister": {
