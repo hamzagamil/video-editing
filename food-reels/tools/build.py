@@ -73,7 +73,7 @@ REELS = {
             ("twister", "1:24.00", "1:28.00", 2.0),  # press and toast
             ("waffle", "0:57.00", "0:59.50", 1.0),   # toasted twister on the paper
             ("waffle", "1:13.50", "1:22.00", 3.0),   # wrap it
-            ("waffle", "1:09.00", "1:10.60", 1.0),   # into the bag
+            ("waffle", "1:09.00", "1:10.80", 0.8),   # into the bag (slowed so the CTA reads)
         ],
         "denoise": False,
         "overlays": [
