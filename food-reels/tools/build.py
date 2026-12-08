@@ -61,16 +61,17 @@ REELS = {
     },
     "twister": {
         "cuts": [
-            ("waffle", "0:57.70", "0:59.40", 1.0),   # HOOK: golden grilled twister on the paper
+            ("twister", "1:03.00", "1:04.60", 1.0, (1.3, 0.5, 0.7)),   # HOOK: loaded filling, crispy chicken + cheddar
             ("twister", "0:00.50", "0:04.50", 2.0),  # tortilla on the griddle, flip
             ("twister", "0:12.50", "0:15.50", 2.0),  # slicing the cheddar
-            ("twister", "0:17.60", "0:19.40", 1.25), # cheese onto the tortilla
-            ("twister", "0:29.00", "0:35.50", 2.5),  # sauce
-            ("twister", "0:38.00", "0:45.00", 3.0),  # lettuce
-            ("twister", "1:00.80", "1:04.50", 1.5),  # crispy chicken + sauce, full filling
-            ("twister", "1:07.00", "1:15.50", 2.5),  # roll it up
+            ("twister", "0:17.60", "0:19.40", 1.25, (1.35, 0.5, 0.68)),  # cheese onto the tortilla
+            ("twister", "0:29.00", "0:35.50", 2.5, (1.35, 0.45, 0.7)),   # sauce
+            ("twister", "0:38.00", "0:45.00", 3.0, (1.35, 0.6, 0.7)),    # lettuce
+            ("twister", "0:55.80", "0:57.40", 1.0, (1.3, 0.55, 0.7)),    # crispy chicken goes on
+            ("twister", "1:00.80", "1:03.00", 1.25, (1.3, 0.5, 0.7)),    # sauce over the chicken
+            ("twister", "1:07.00", "1:15.50", 2.5, (1.15, 0.5, 0.62)),   # roll it up
             ("twister", "1:18.50", "1:22.50", 2.0),  # onto the griddle
-            ("twister", "1:24.00", "1:30.00", 2.0),  # press and toast
+            ("twister", "1:24.00", "1:28.00", 2.0),  # press and toast
             ("waffle", "0:57.00", "0:59.50", 1.0),   # toasted twister on the paper
             ("waffle", "1:13.50", "1:22.00", 3.0),   # wrap it
             ("waffle", "1:09.00", "1:10.60", 1.0),   # into the bag
@@ -78,11 +79,11 @@ REELS = {
         "denoise": False,
         "overlays": [
             {"id": "title", "type": "title", "kicker": "كرسبي", "text": "تويستر", "sub": "متحمّر على الصاج 🔥", "top": 300, "cut": 0, "dur": "cut"},
-            {"id": "l_cheese", "type": "label", "text": "شيدر 🧀", "top": 1240, "cut": 3},
-            {"id": "l_sauce", "type": "label", "text": "صوص وخس", "top": 1240, "cut": 4, "to_cut": 5},
-            {"id": "l_chicken", "type": "label", "text": "فراخ كرسبي 🍗", "top": 1240, "cut": 6},
-            {"id": "l_roll", "type": "label", "text": "يتلف ويتحمّر", "top": 1240, "cut": 8},
-            {"id": "cta", "type": "cta", "text": "اطلبه دلوقتي", "sub": "🌯 تويستر", "top": 300, "cut": 11, "to_cut": 12},
+            {"id": "l_cheese", "type": "label", "text": "شيدر 🧀", "top": 330, "cut": 3},
+            {"id": "l_sauce", "type": "label", "text": "صوص وخس", "top": 330, "cut": 4, "to_cut": 5},
+            {"id": "l_chicken", "type": "label", "text": "فراخ كرسبي 🍗", "top": 330, "cut": 6, "to_cut": 7},
+            {"id": "l_roll", "type": "label", "text": "يتلف ويتحمّر", "top": 330, "cut": 8, "to_cut": 9},
+            {"id": "cta", "type": "cta", "text": "اطلبه دلوقتي", "sub": "🌯 تويستر", "top": 300, "cut": 13},
         ],
     },
     "waffle": {
@@ -116,7 +117,9 @@ def run(cmd):
 
 
 def build_clip(name, i, cut, denoise):
-    src, a, b, speed = cut
+    src, a, b, speed = cut[:4]
+    # optional reframe: (zoom, cx, cy) -> punch in on the action (cx, cy as 0..1 of frame)
+    fz, cx, cy = cut[4] if len(cut) > 4 else (1.0, 0.5, 0.5)
     a, b = ts(a), ts(b)
     d_in = b - a
     d_out = d_in / speed
@@ -128,7 +131,7 @@ def build_clip(name, i, cut, denoise):
     run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d_in:.3f}", "-i", SRC[src], "-an",
          "-vf", f"vidstabdetect=shakiness=6:accuracy=12:result={trf}", "-f", "null", "-"])
     zoom_in = (i % 2 == 0)
-    z = f"1.0+0.07*on/{nframes}" if zoom_in else f"1.07-0.07*on/{nframes}"
+    z = f"{fz}*(1.0+0.07*on/{nframes})" if zoom_in else f"{fz}*(1.07-0.07*on/{nframes})"
     pre = "hqdn3d=1.5:1.5:5:5," if denoise else ""
     sharp = "unsharp=5:5:0.9:5:5:0.0" if denoise else "unsharp=5:5:0.45:5:5:0.0"
     vf = (
@@ -136,7 +139,7 @@ def build_clip(name, i, cut, denoise):
         f"setpts=(PTS-STARTPTS)/{speed},fps={FPS},{pre}"
         # cover-scale to 2x of 1080x1920 so the push-in has sub-pixel precision
         f"scale=2160:3840:force_original_aspect_ratio=increase:flags=lanczos,crop=2160:3840,"
-        f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS},"
+        f"zoompan=z='{z}':x='max(0,min(iw-iw/zoom,iw*{cx}-iw/zoom/2))':y='max(0,min(ih-ih/zoom,ih*{cy}-ih/zoom/2))':d=1:s=1080x1920:fps={FPS},"
         # grade: a bit warmer, punchier, food-friendly saturation
         f"eq=contrast=1.08:saturation=1.25:gamma=0.97,"
         f"colorbalance=rm=0.04:gm=0.0:bm=-0.04:rh=0.02:bh=-0.03,"
