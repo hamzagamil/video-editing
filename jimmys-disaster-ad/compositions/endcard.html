@@ -4,77 +4,70 @@
     @font-face { font-family: "Cairo"; font-weight: 900; src: url("assets/fonts/cairo-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
     @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+    @font-face { font-family: "Kaushan Script"; font-weight: 400; src: url("assets/fonts/kaushan-script-latin-400-normal.woff2") format("woff2"); }
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Cairo", sans-serif; direction: rtl;
-      background: radial-gradient(ellipse 120% 75% at 50% 100%, #ffd08a 0%, #f2a04a 30%, #c4602a 62%, #7a2c12 100%); }
-    #ec-ground { position: absolute; left: 0; right: 0; top: 1640px; bottom: 0; background: #2a140b; }
-    #ec-board { position: absolute; left: 104px; top: 300px; width: 800px; height: 520px; background: #1a0d09; border: 10px solid #3a1e12;
-      box-shadow: 0 24px 40px rgba(0,0,0,0.45); }
-    .ec-bulb { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #5a3a22; border: 4px solid #140a07; }
-    .ec-on { background: #fff1b8; }
-    #ec-en { position: absolute; top: 350px; left: 120px; width: 768px; text-align: center; font-family: "League Gothic", sans-serif; font-size: 140px; line-height: 1; letter-spacing: 0.12em; color: var(--color-ink); direction: ltr; }
-    #ec-en span { display: inline-block; }
-    #ec-ar { position: absolute; top: 490px; left: 120px; width: 768px; text-align: center; font-weight: 900; font-size: 215px; line-height: 1.2; color: var(--color-accent); }
-    #ec-tag { position: absolute; top: 848px; left: 120px; width: 660px; text-align: center; font-weight: 900; font-size: 70px; line-height: 1.15; text-wrap: balance; color: var(--color-ink); }
-    #ec-tag span { display: inline-block; }
-    #ec-cta-wrap { position: absolute; top: 1030px; left: 120px; width: 660px; display: flex; justify-content: center; }
-    #ec-cta { background: var(--color-accent); color: #140a07; font-weight: 900; font-size: 80px; line-height: 1.2; padding: 6px 64px 18px;
-      clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 24px, 100% calc(100% - 24px), calc(100% - 24px) 100%, 24px 100%, 0 calc(100% - 24px), 0 24px);
-      box-shadow: 0 16px 30px rgba(0,0,0,0.35); }
-    #ec-rate { position: absolute; top: 1172px; left: 120px; width: 660px; display: flex; justify-content: center; }
-    #ec-rate-box { background: #1a0d09; border: 4px solid var(--color-ink); color: var(--color-ink); font-weight: 700; font-size: 36px; line-height: 1.2; padding: 2px 22px 8px; }
+      background: radial-gradient(ellipse 90% 60% at 50% 40%, #2c2c33 0%, #1c1c20 55%, #121215 100%); }
+    #ec-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,210,31,0.16) 2px, transparent 2.5px); background-size: 36px 36px; }
+    #ec-cam { position: absolute; inset: 0; }
+    #ec-board { position: absolute; left: 104px; top: 300px; width: 800px; height: 460px; background: #121215; border: 10px solid #2c2c33; box-shadow: 0 24px 40px rgba(0,0,0,0.5); }
+    .ec-bulb { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #4a4220; border: 4px solid #0c0c0e; }
+    .ec-on { background: #ffe680; }
+    #ec-wm { position: absolute; left: 164px; top: 372px; width: 680px; height: auto; }
+    #ec-mood { position: absolute; left: 120px; width: 768px; top: 600px; text-align: center; direction: ltr; font-family: "Kaushan Script", cursive; font-size: 64px; line-height: 1.3; color: var(--color-accent); }
+    #ec-mood span { display: inline-block; }
+    #ec-tag { position: absolute; top: 830px; left: 120px; width: 660px; text-align: center; font-weight: 900; font-size: 60px; line-height: 1.2; color: #f6e7cf; text-wrap: balance; }
+    #ec-cta { position: absolute; left: 170px; top: 965px; width: 560px; height: 140px; }
+    #ec-cta-brush { position: absolute; inset: 0; width: 560px; height: 140px; transform-origin: 100% 50%; }
+    #ec-cta-txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 76px; line-height: 1; color: #141416; padding-bottom: 12px; }
+    #ec-rate { position: absolute; top: 1132px; left: 120px; width: 660px; display: flex; justify-content: center; }
+    #ec-rate-box { background: #121215; border: 4px solid #f6e7cf; color: #f6e7cf; font-weight: 700; font-size: 38px; line-height: 1.2; padding: 2px 22px 8px; }
     #ec-rate-box b { font-weight: 900; color: var(--color-accent); }
-    #ec-burger { position: absolute; left: 330px; top: 1400px; width: 420px; height: 420px; }
-    #ec-dust { position: absolute; inset: 0; background: #d9b48a; }
+    #ec-burger { position: absolute; left: 194px; top: 1360px; width: 620px; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.55)); }
+    #ec-plank { position: absolute; left: 0; right: 0; top: 1664px; bottom: 0; background: linear-gradient(#3a2414, #24160c 30%, #1a0f08); border-top: 6px solid #5a3a20; }
+    #ec-flash { position: absolute; inset: 0; background: #fff6d8; }
   </style>
   <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920"
     data-composition-variables='[
-      {"id":"brand-ar","type":"string","label":"اسم المطعم (عربي)","default":"جيميز"},
-      {"id":"brand-en","type":"string","label":"اسم المطعم (إنجليزي)","default":"JIMMY&#39;S"},
       {"id":"tagline","type":"string","label":"التاجلاين","default":"الملجأ الوحيد من الجوع"},
       {"id":"cta","type":"string","label":"زرار الأكشن","default":"اطلب دلوقتي"}
     ]'>
-    <div id="ec-ground"></div>
-    <svg id="ec-burger" viewBox="0 0 600 600">
-      <g stroke="#140a07" stroke-width="8" stroke-linejoin="round">
-        <path d="M110 420 Q110 470 160 476 L440 476 Q490 470 490 420 Z" fill="#d98b3a"/>
-        <rect x="96" y="386" width="408" height="44" rx="22" fill="#5b2a14"/>
-        <path d="M100 372 L500 372 L480 400 L440 384 L400 404 L350 386 L300 406 L250 386 L200 404 L160 384 L120 400 Z" fill="#f2b51b"/>
-        <path d="M92 352 Q130 330 170 352 T250 352 T330 352 T410 352 T508 352 L500 378 L100 378 Z" fill="#5fae3a"/>
-        <path d="M106 340 Q106 200 300 196 Q494 200 494 340 Z" fill="#e39a44"/>
-      </g>
-      <g fill="#fff1cf">
-        <ellipse cx="220" cy="262" rx="10" ry="6"/><ellipse cx="300" cy="236" rx="10" ry="6"/><ellipse cx="380" cy="262" rx="10" ry="6"/>
-        <ellipse cx="260" cy="300" rx="10" ry="6"/><ellipse cx="344" cy="296" rx="10" ry="6"/>
-      </g>
-    </svg>
-    <div id="ec-board"></div>
-<div class="ec-bulb ec-even" style="left:91px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:141px; top:287px;"></div><div class="ec-bulb ec-even" style="left:191px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:241px; top:287px;"></div><div class="ec-bulb ec-even" style="left:291px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:341px; top:287px;"></div><div class="ec-bulb ec-even" style="left:391px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:441px; top:287px;"></div><div class="ec-bulb ec-even" style="left:491px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:541px; top:287px;"></div><div class="ec-bulb ec-even" style="left:591px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:641px; top:287px;"></div><div class="ec-bulb ec-even" style="left:691px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:741px; top:287px;"></div><div class="ec-bulb ec-even" style="left:791px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:841px; top:287px;"></div><div class="ec-bulb ec-even" style="left:891px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:337px;"></div><div class="ec-bulb ec-even" style="left:891px; top:387px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:437px;"></div><div class="ec-bulb ec-even" style="left:891px; top:487px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:537px;"></div><div class="ec-bulb ec-even" style="left:891px; top:587px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:637px;"></div><div class="ec-bulb ec-even" style="left:891px; top:687px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:737px;"></div><div class="ec-bulb ec-even" style="left:891px; top:787px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:807px;"></div><div class="ec-bulb ec-even" style="left:841px; top:807px;"></div><div class="ec-bulb ec-odd" style="left:791px; top:807px;"></div><div class="ec-bulb ec-even" style="left:741px; top:807px;"></div><div class="ec-bulb ec-odd" style="left:691px; top:807px;"></div><div class="ec-bulb ec-even" style="left:641px; top:807px;"></div><div class="ec-bulb ec-odd" style="left:591px; top:807px;"></div><div class="ec-bulb ec-even" style="left:541px; top:807px;"></div><div class="ec-bulb ec-odd" style="left:491px; top:807px;"></div><div class="ec-bulb ec-even" style="left:441px; top:807px;"></div><div class="ec-bulb ec-odd" style="left:391px; top:807px;"></div><div class="ec-bulb ec-even" style="left:341px; top:807px;"></div><div class="ec-bulb ec-odd" style="left:291px; top:807px;"></div><div class="ec-bulb ec-even" style="left:241px; top:807px;"></div><div class="ec-bulb ec-odd" style="left:191px; top:807px;"></div><div class="ec-bulb ec-even" style="left:141px; top:807px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:807px;"></div><div class="ec-bulb ec-even" style="left:91px; top:757px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:707px;"></div><div class="ec-bulb ec-even" style="left:91px; top:657px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:607px;"></div><div class="ec-bulb ec-even" style="left:91px; top:557px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:507px;"></div><div class="ec-bulb ec-even" style="left:91px; top:457px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:407px;"></div><div class="ec-bulb ec-even" style="left:91px; top:357px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:307px;"></div>
-    <div id="ec-en"><span data-var-text="brand-en">JIMMY'S</span></div>
-    <div id="ec-ar" data-var-text="brand-ar">جيميز</div>
-    <div id="ec-tag" data-var-text="tagline">الملجأ الوحيد من الجوع</div>
-    <div id="ec-cta-wrap"><div id="ec-cta" data-var-text="cta">اطلب دلوقتي</div></div>
-    <div id="ec-rate"><div id="ec-rate-box">مصنّف: <b>للجعانين فقط</b></div></div>
-    <div id="ec-dust"></div>
+    <div id="ec-dots"></div>
+    <div id="ec-cam">
+      <img id="ec-burger" src="assets/img/burger.png" alt="">
+      <div id="ec-plank"></div>
+      <div id="ec-board"></div>
+<div class="ec-bulb ec-even" style="left:91px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:141px; top:287px;"></div><div class="ec-bulb ec-even" style="left:191px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:241px; top:287px;"></div><div class="ec-bulb ec-even" style="left:291px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:341px; top:287px;"></div><div class="ec-bulb ec-even" style="left:391px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:441px; top:287px;"></div><div class="ec-bulb ec-even" style="left:491px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:541px; top:287px;"></div><div class="ec-bulb ec-even" style="left:591px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:641px; top:287px;"></div><div class="ec-bulb ec-even" style="left:691px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:741px; top:287px;"></div><div class="ec-bulb ec-even" style="left:791px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:841px; top:287px;"></div><div class="ec-bulb ec-even" style="left:891px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:337px;"></div><div class="ec-bulb ec-even" style="left:891px; top:387px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:437px;"></div><div class="ec-bulb ec-even" style="left:891px; top:487px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:537px;"></div><div class="ec-bulb ec-even" style="left:891px; top:587px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:637px;"></div><div class="ec-bulb ec-even" style="left:891px; top:687px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:737px;"></div><div class="ec-bulb ec-even" style="left:891px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:841px; top:747px;"></div><div class="ec-bulb ec-even" style="left:791px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:741px; top:747px;"></div><div class="ec-bulb ec-even" style="left:691px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:641px; top:747px;"></div><div class="ec-bulb ec-even" style="left:591px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:541px; top:747px;"></div><div class="ec-bulb ec-even" style="left:491px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:441px; top:747px;"></div><div class="ec-bulb ec-even" style="left:391px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:341px; top:747px;"></div><div class="ec-bulb ec-even" style="left:291px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:241px; top:747px;"></div><div class="ec-bulb ec-even" style="left:191px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:141px; top:747px;"></div><div class="ec-bulb ec-even" style="left:91px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:697px;"></div><div class="ec-bulb ec-even" style="left:91px; top:647px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:597px;"></div><div class="ec-bulb ec-even" style="left:91px; top:547px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:497px;"></div><div class="ec-bulb ec-even" style="left:91px; top:447px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:397px;"></div><div class="ec-bulb ec-even" style="left:91px; top:347px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:297px;"></div>
+      <img id="ec-wm" src="assets/img/jimmys_wordmark.png" alt="Jimmy's">
+      <div id="ec-mood"><span>Good</span> <span>Food</span> <span>...</span> <span>Good</span> <span>Mood</span></div>
+      <div id="ec-tag" data-var-text="tagline">الملجأ الوحيد من الجوع</div>
+      <div id="ec-cta">
+        <svg id="ec-cta-brush" viewBox="0 0 560 140" preserveAspectRatio="none"><path d="M14 30 C 100 12, 220 20, 310 10 S 510 8, 548 24 L 538 66 L 552 110 C 440 132, 310 120, 190 130 S 50 136, 8 118 L 22 72 Z" fill="var(--color-accent)"/></svg>
+        <div id="ec-cta-txt" data-var-text="cta">اطلب دلوقتي</div>
+      </div>
+      <div id="ec-rate"><div id="ec-rate-box">مصنّف: <b>للجعانين فقط</b></div></div>
+    </div>
+    <div id="ec-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#ec-dust", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power2.inOut" }, 0.05);
-    tl.fromTo("#ec-burger", { y: 30, scale: 1.05 }, { y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, 0.05);
-    // bulbs switch on around the board, one after another
+    tl.fromTo("#ec-flash", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.out" }, 0.03);
+    tl.fromTo("#ec-burger", { y: 60, scale: 1.08 }, { y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, 0.03);
     const bulbs = gsap.utils.toArray(".ec-bulb");
-    bulbs.forEach((b, i) => tl.set(b, { className: "ec-bulb " + (i % 2 ? "ec-odd" : "ec-even") + " ec-on" }, 0.35 + i * 0.016));
-    // the name: Latin per letter, Arabic as one word (it is joined script)
-    tl.fromTo("#ec-en", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.15);
-    tl.fromTo("#ec-ar", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 1.45);
-    // marquee chase after the name lands
-    for (let k = 0; k < 22; k++) {
-      const t = 2.0 + k * 0.2;
+    bulbs.forEach((b, i) => tl.set(b, { className: "ec-bulb " + (i % 2 ? "ec-odd" : "ec-even") + " ec-on" }, 0.25 + i * 0.014));
+    // the real wordmark slams onto the board
+    tl.fromTo("#ec-wm", { opacity: 0, scale: 1.35, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, 0.95);
+    [[12,-8],[-10,8],[6,4],[-4,-4],[0,0]].forEach(([x,y],i) => tl.set("#ec-cam", { x, y }, 1.0 + i * 0.066));
+    tl.fromTo("#ec-mood span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power4.out" }, 1.45);
+    for (let k = 0; k < 24; k++) {
+      const t = 1.9 + k * 0.18;
       tl.set(".ec-odd", { opacity: k % 2 ? 1 : 0.35 }, t);
       tl.set(".ec-even", { opacity: k % 2 ? 0.35 : 1 }, t);
     }
-    tl.fromTo("#ec-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.2);
-    tl.fromTo("#ec-cta", { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 2.95);
-    tl.fromTo("#ec-rate-box", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.6);
+    tl.fromTo("#ec-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.0);
+    tl.fromTo("#ec-cta-brush", { scaleX: 0 }, { scaleX: 1, duration: 0.26, ease: "power4.out" }, 2.6);
+    tl.fromTo("#ec-cta-txt", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 2.72);
+    tl.fromTo("#ec-rate-box", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.3);
     window.__timelines["endcard"] = tl;
   </script>
 </template>

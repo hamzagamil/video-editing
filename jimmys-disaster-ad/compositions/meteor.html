@@ -70,7 +70,6 @@
       </div>
       <div class="mt-line" id="mt-l1"><span>حاجة</span> <span>نازلة</span><br/><span>من</span> <span>السما…</span></div>
       <div class="mt-line" id="mt-l2"><span>استنى…</span><br/><span>دي</span> <span class="acc">ساندوتش؟!</span></div>
-      <div class="mt-line" id="mt-l3"><span>في</span> <span>مكان</span> <span>واحد</span><br/><span>بس</span> <span class="acc">صامد</span></div>
       <div id="mt-flash"></div>
     </div>
     <div id="mt-card"><div id="mt-card-l"><span>لما</span> <span>الجوع</span><br/><span>يضرب…</span></div></div>
@@ -106,11 +105,6 @@
     tl.to("#mt-d3", { opacity: 0.5, y: -160, scale: 1.8, duration: 1.1, ease: "expo.out" }, 4.45);
     const sh = [[22,-14,0.9],[-20,16,-0.8],[16,10,0.6],[-18,-12,-0.7],[12,14,0.5],[-14,-10,-0.4],[10,8,0.3],[-8,-6,-0.2],[4,4,0.1],[0,0,0]];
     sh.forEach(([x,y,r],i) => tl.set("#mt-cam", { x, y, rotation: r }, 4.4 + i * 0.066));
-    // aftermath line
-    tl.fromTo("#mt-l3 span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power4.out" }, 4.55);
-    // dust swallows the frame: it becomes the end card's ground
-    tl.to("#mt-l3", { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power2.in" }, 5.98);
-    tl.fromTo("#mt-cloud", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 5.5, duration: 0.5, ease: "power2.inOut" }, 5.68);
     window.__timelines["meteor"] = tl;
   </script>
 </template>
