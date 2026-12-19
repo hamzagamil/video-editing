@@ -7,44 +7,47 @@
 
     @font-face { font-family: "Kaushan Script"; font-weight: 400; src: url("assets/fonts/kaushan-script-latin-400-normal.woff2") format("woff2"); }
     #root { position: absolute; inset: 0; overflow: hidden; font-family: "Cairo", sans-serif; direction: rtl;
-      background: radial-gradient(ellipse 90% 60% at 50% 40%, #2c2c33 0%, #1c1c20 55%, #121215 100%); }
+      background: radial-gradient(ellipse 90% 60% at 50% 40%, #0a6390 0%, #054e6f 55%, #033a53 100%); }
     #ec-dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,210,31,0.16) 2px, transparent 2.5px); background-size: 36px 36px; }
     #ec-cam { position: absolute; inset: 0; }
-    #ec-board { position: absolute; left: 104px; top: 300px; width: 800px; height: 460px; background: #121215; border: 10px solid #2c2c33; box-shadow: 0 24px 40px rgba(0,0,0,0.5); }
-    .ec-bulb { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #4a4220; border: 4px solid #0c0c0e; }
+    #ec-board { position: absolute; left: 104px; top: 300px; width: 800px; height: 460px; background: #032f45; border: 10px solid #0b2233; box-shadow: 0 24px 40px rgba(0,0,0,0.5); }
+    .ec-bulb { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #5a5020; border: 4px solid #021a27; }
     .ec-on { background: #ffe680; }
-    #ec-wm { position: absolute; left: 164px; top: 372px; width: 680px; height: auto; }
+    #ec-wm { position: absolute; left: 174px; top: 400px; width: 660px; height: auto; }
     #ec-mood { position: absolute; left: 120px; width: 768px; top: 600px; text-align: center; direction: ltr; font-family: "Kaushan Script", cursive; font-size: 64px; line-height: 1.3; color: var(--color-accent); }
     #ec-mood span { display: inline-block; }
-    #ec-tag { position: absolute; top: 830px; left: 120px; width: 660px; text-align: center; font-weight: 900; font-size: 60px; line-height: 1.2; color: #f6e7cf; text-wrap: balance; }
-    #ec-cta { position: absolute; left: 170px; top: 965px; width: 560px; height: 140px; }
-    #ec-cta-brush { position: absolute; inset: 0; width: 560px; height: 140px; transform-origin: 100% 50%; }
-    #ec-cta-txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 76px; line-height: 1; color: #141416; padding-bottom: 12px; }
-    #ec-rate { position: absolute; top: 1132px; left: 120px; width: 660px; display: flex; justify-content: center; }
-    #ec-rate-box { background: #121215; border: 4px solid #f6e7cf; color: #f6e7cf; font-weight: 700; font-size: 38px; line-height: 1.2; padding: 2px 22px 8px; }
+    #ec-tag { position: absolute; top: 790px; left: 120px; width: 660px; text-align: center; font-weight: 900; font-size: 60px; line-height: 1.2; color: #f6e7cf; text-wrap: balance; }
+    #ec-cta { position: absolute; left: 150px; top: 885px; width: 600px; height: 130px; }
+    #ec-cta-brush { position: absolute; inset: 0; width: 600px; height: 130px; transform-origin: 100% 50%; }
+    #ec-cta-txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 66px; line-height: 1; color: #0b2233; padding-bottom: 12px; }
+    #ec-phone { position: absolute; top: 1030px; left: 120px; width: 660px; text-align: center; direction: ltr; font-weight: 900; font-size: 78px; line-height: 1.2; color: #f6e7cf; letter-spacing: 0.02em; }
+    #ec-rate { position: absolute; top: 1150px; left: 120px; width: 660px; display: flex; justify-content: center; }
+    #ec-rate-box { background: #032f45; border: 4px solid #f6e7cf; color: #f6e7cf; font-weight: 700; font-size: 38px; line-height: 1.2; padding: 2px 22px 8px; }
     #ec-rate-box b { font-weight: 900; color: var(--color-accent); }
-    #ec-burger { position: absolute; left: 194px; top: 1360px; width: 620px; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.55)); }
-    #ec-plank { position: absolute; left: 0; right: 0; top: 1664px; bottom: 0; background: linear-gradient(#3a2414, #24160c 30%, #1a0f08); border-top: 6px solid #5a3a20; }
+    #ec-burger { position: absolute; left: 234px; top: 1300px; width: 540px; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.55)); }
+    #ec-plank { position: absolute; left: 0; right: 0; top: 1648px; bottom: 0; background: linear-gradient(#3a2414, #24160c 30%, #1a0f08); border-top: 6px solid #5a3a20; }
     #ec-flash { position: absolute; inset: 0; background: #fff6d8; }
   </style>
   <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920"
     data-composition-variables='[
       {"id":"tagline","type":"string","label":"التاجلاين","default":"الملجأ الوحيد من الجوع"},
-      {"id":"cta","type":"string","label":"زرار الأكشن","default":"اطلب دلوقتي"}
+      {"id":"cta","type":"string","label":"زرار الأكشن","default":"اطلب على واتساب"},
+      {"id":"phone","type":"string","label":"رقم الواتساب","default":"010 9999 5237"}
     ]'>
     <div id="ec-dots"></div>
     <div id="ec-cam">
-      <img id="ec-burger" src="assets/img/burger.png" alt="">
+      <img id="ec-burger" src="assets/img/m/burger_triple.png" alt="">
       <div id="ec-plank"></div>
       <div id="ec-board"></div>
 <div class="ec-bulb ec-even" style="left:91px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:141px; top:287px;"></div><div class="ec-bulb ec-even" style="left:191px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:241px; top:287px;"></div><div class="ec-bulb ec-even" style="left:291px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:341px; top:287px;"></div><div class="ec-bulb ec-even" style="left:391px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:441px; top:287px;"></div><div class="ec-bulb ec-even" style="left:491px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:541px; top:287px;"></div><div class="ec-bulb ec-even" style="left:591px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:641px; top:287px;"></div><div class="ec-bulb ec-even" style="left:691px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:741px; top:287px;"></div><div class="ec-bulb ec-even" style="left:791px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:841px; top:287px;"></div><div class="ec-bulb ec-even" style="left:891px; top:287px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:337px;"></div><div class="ec-bulb ec-even" style="left:891px; top:387px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:437px;"></div><div class="ec-bulb ec-even" style="left:891px; top:487px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:537px;"></div><div class="ec-bulb ec-even" style="left:891px; top:587px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:637px;"></div><div class="ec-bulb ec-even" style="left:891px; top:687px;"></div><div class="ec-bulb ec-odd" style="left:891px; top:737px;"></div><div class="ec-bulb ec-even" style="left:891px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:841px; top:747px;"></div><div class="ec-bulb ec-even" style="left:791px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:741px; top:747px;"></div><div class="ec-bulb ec-even" style="left:691px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:641px; top:747px;"></div><div class="ec-bulb ec-even" style="left:591px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:541px; top:747px;"></div><div class="ec-bulb ec-even" style="left:491px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:441px; top:747px;"></div><div class="ec-bulb ec-even" style="left:391px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:341px; top:747px;"></div><div class="ec-bulb ec-even" style="left:291px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:241px; top:747px;"></div><div class="ec-bulb ec-even" style="left:191px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:141px; top:747px;"></div><div class="ec-bulb ec-even" style="left:91px; top:747px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:697px;"></div><div class="ec-bulb ec-even" style="left:91px; top:647px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:597px;"></div><div class="ec-bulb ec-even" style="left:91px; top:547px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:497px;"></div><div class="ec-bulb ec-even" style="left:91px; top:447px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:397px;"></div><div class="ec-bulb ec-even" style="left:91px; top:347px;"></div><div class="ec-bulb ec-odd" style="left:91px; top:297px;"></div>
-      <img id="ec-wm" src="assets/img/jimmys_wordmark.png" alt="Jimmy's">
+      <img id="ec-wm" src="assets/img/m/logo.png" alt="Jimmy's">
       <div id="ec-mood"><span>Good</span> <span>Food</span> <span>...</span> <span>Good</span> <span>Mood</span></div>
       <div id="ec-tag" data-var-text="tagline">الملجأ الوحيد من الجوع</div>
       <div id="ec-cta">
         <svg id="ec-cta-brush" viewBox="0 0 560 140" preserveAspectRatio="none"><path d="M14 30 C 100 12, 220 20, 310 10 S 510 8, 548 24 L 538 66 L 552 110 C 440 132, 310 120, 190 130 S 50 136, 8 118 L 22 72 Z" fill="var(--color-accent)"/></svg>
-        <div id="ec-cta-txt" data-var-text="cta">اطلب دلوقتي</div>
+        <div id="ec-cta-txt" data-var-text="cta">اطلب على واتساب</div>
       </div>
+      <div id="ec-phone" data-var-text="phone">010 9999 5237</div>
       <div id="ec-rate"><div id="ec-rate-box">مصنّف: <b>للجعانين فقط</b></div></div>
     </div>
     <div id="ec-flash"></div>
@@ -67,6 +70,7 @@
     tl.fromTo("#ec-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.0);
     tl.fromTo("#ec-cta-brush", { scaleX: 0 }, { scaleX: 1, duration: 0.26, ease: "power4.out" }, 2.6);
     tl.fromTo("#ec-cta-txt", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, 2.72);
+    tl.fromTo("#ec-phone", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.95);
     tl.fromTo("#ec-rate-box", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.3);
     window.__timelines["endcard"] = tl;
   </script>
