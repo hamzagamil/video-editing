@@ -1,0 +1,86 @@
+<template>
+  <style>
+    @font-face { font-family: "Cairo"; font-weight: 900; src: url("assets/fonts/cairo-arabic-900-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: "Cairo"; font-weight: 900; src: url("assets/fonts/cairo-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Cairo", sans-serif; direction: rtl; background: #3a1e12; }
+    #fr-cam { position: absolute; inset: 0; transform-origin: 540px 1180px; }
+    #fr-wall { position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(0deg, rgba(20,10,7,0.35) 0 4px, transparent 4px 120px),
+        repeating-linear-gradient(90deg, rgba(20,10,7,0.35) 0 4px, transparent 4px 120px),
+        radial-gradient(ellipse 70% 50% at 50% 62%, #8a4a22 0%, #5a2c16 50%, #2e170d 100%); }
+    #fr-floor { position: absolute; left: 0; right: 0; top: 1700px; bottom: 0; background: #1f0f09; }
+    #fr-svg { position: absolute; left: 140px; top: 790px; width: 800px; height: 1100px; filter: drop-shadow(0 24px 40px rgba(0,0,0,0.45)); }
+    .fr-line { position: absolute; left: 120px; width: 768px; text-align: center; font-weight: 900; line-height: 1.2; }
+    #fr-l1 { top: 338px; font-size: 115px; color: var(--color-ink); }
+    #fr-l2 { top: 478px; font-size: 240px; line-height: 1.1; color: var(--color-alarm); -webkit-text-stroke: 6px #f6e7cf; paint-order: stroke fill; }
+    #fr-flash { position: absolute; inset: 0; background: #ffe29a; }
+  </style>
+  <div id="root" data-composition-id="fridge" data-width="1080" data-height="1920">
+    <div id="fr-cam">
+      <div id="fr-wall"></div>
+      <div id="fr-floor"></div>
+      <svg id="fr-svg" viewBox="0 0 800 1100">
+        <!-- open door, swung toward the viewer on the left -->
+        <path d="M150 40 L20 110 L20 1040 L150 1080 Z" fill="#d9d2c4" stroke="#140a07" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M40 300 L132 270 M40 560 L132 540 M40 820 L132 810" stroke="#a79f90" stroke-width="10"/>
+        <!-- body -->
+        <rect x="150" y="20" width="600" height="1070" rx="34" fill="#ebe5d9" stroke="#140a07" stroke-width="8"/>
+        <!-- interior -->
+        <g id="fr-inner">
+          <rect x="190" y="70" width="520" height="970" rx="14" fill="#fff1c4"/>
+          <rect x="190" y="70" width="520" height="970" rx="14" fill="url(#fr-grad)"/>
+        </g>
+        <defs>
+          <radialGradient id="fr-grad" cx="0.5" cy="0.08" r="0.9">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+            <stop offset="0.6" stop-color="#ffe6a0" stop-opacity="0.25"/>
+            <stop offset="1" stop-color="#d9b46a" stop-opacity="0.5"/>
+          </radialGradient>
+        </defs>
+        <rect x="420" y="78" width="60" height="22" rx="8" fill="#ffffff" stroke="#c9bfa8" stroke-width="3"/>
+        <g stroke="#b9c9cf" stroke-width="10" opacity="0.9">
+          <line x1="196" y1="340" x2="704" y2="340"/><line x1="196" y1="600" x2="704" y2="600"/><line x1="196" y1="860" x2="704" y2="860"/>
+        </g>
+        <!-- one lonely lemon, middle shelf -->
+        <g id="fr-lemon" style="transform-origin: 470px 560px;">
+          <ellipse cx="470" cy="560" rx="52" ry="38" fill="#f5d21e" stroke="#140a07" stroke-width="6"/>
+          <path d="M414 560 Q406 556 410 550 M526 560 Q534 556 530 550" stroke="#140a07" stroke-width="6" fill="none"/>
+          <ellipse cx="452" cy="548" rx="14" ry="7" fill="#fff6a8"/>
+        </g>
+        <!-- half-empty water bottle, bottom shelf -->
+        <g>
+          <rect x="270" y="700" width="70" height="150" rx="16" fill="#cfe6ee" fill-opacity="0.35" stroke="#140a07" stroke-width="6"/>
+          <rect x="274" y="800" width="62" height="46" rx="10" fill="#8fc8de" fill-opacity="0.8"/>
+          <rect x="288" y="676" width="34" height="28" rx="6" fill="#2a7fb0" stroke="#140a07" stroke-width="6"/>
+        </g>
+        <!-- handle -->
+        <rect x="726" y="420" width="14" height="220" rx="7" fill="#b8b0a0"/>
+      </svg>
+    </div>
+    <div class="fr-line" id="fr-l1">التلاجة…</div>
+    <div class="fr-line" id="fr-l2">فاضية</div>
+    <div id="fr-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // pull back out of the window light into the fridge light
+    tl.fromTo("#fr-cam", { scale: 3.2 }, { scale: 1, duration: 0.8, ease: "expo.out" }, 0);
+    tl.fromTo("#fr-flash", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0.05);
+    tl.fromTo("#fr-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.75);
+    // bulb flickers
+    [0, 1, 2].forEach((i) => { tl.set("#fr-inner", { opacity: 0.45 }, 1.3 + i * 0.2); tl.set("#fr-inner", { opacity: 1 }, 1.38 + i * 0.2); });
+    // the verdict
+    tl.fromTo("#fr-l2", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "expo.out" }, 1.97);
+    const sh = [[16,-10],[-14,12],[10,8],[-12,-6],[6,6],[-4,-4],[0,0]];
+    sh.forEach(([x,y],i) => tl.set("#fr-cam", { x, y }, 2.0 + i * 0.066));
+    // the lemon rolls a little, alone
+    tl.fromTo("#fr-lemon", { x: 0, rotation: 0 }, { x: 46, rotation: 70, duration: 0.9, ease: "power2.inOut" }, 2.5);
+    // whip down into the next scene
+    tl.to(["#fr-l1", "#fr-l2"], { opacity: 0, duration: 0.15, ease: "power2.in" }, 3.75);
+    tl.to("#fr-cam", { y: -900, filter: "blur(18px)", duration: 0.3, ease: "power3.in" }, 3.88);
+    window.__timelines["fridge"] = tl;
+  </script>
+</template>

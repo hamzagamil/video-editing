@@ -1,0 +1,116 @@
+<template>
+  <style>
+    @font-face { font-family: "Cairo"; font-weight: 900; src: url("assets/fonts/cairo-arabic-900-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: "Cairo"; font-weight: 900; src: url("assets/fonts/cairo-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Cairo", sans-serif; direction: rtl; background: #0e0806; }
+    #mt-card { position: absolute; inset: 0; background: #0e0806; }
+    #mt-card-l { position: absolute; top: 440px; left: 120px; width: 768px; text-align: center; color: var(--color-ink); font-weight: 900; font-size: 140px; line-height: 1.2; }
+    #mt-card-l span { display: inline-block; }
+    #mt-world { position: absolute; inset: 0;
+      background: radial-gradient(ellipse 120% 70% at 50% 92%, #ffb347 0%, #f28c28 22%, #c4481a 48%, #6b1e0e 78%, #3a120a 100%); }
+    #mt-cam { position: absolute; inset: 0; }
+    .mt-smoke { position: absolute; border-radius: 50%; background: #2b1712; filter: blur(38px); }
+    #mt-sky { position: absolute; left: 0; top: 760px; width: 1080px; height: 1320px; }
+    #mt-burger-wrap { position: absolute; left: 0; top: 0; width: 600px; height: 600px; }
+    #mt-burger { position: absolute; left: 0; top: 0; width: 600px; height: 600px; overflow: visible; }
+    .mt-line { position: absolute; left: 120px; width: 768px; text-align: center; line-height: 1.25; color: var(--color-ink); font-weight: 900; }
+    .mt-line span { display: inline-block; }
+    #mt-l1 { top: 330px; font-size: 100px; }
+    #mt-l2 { top: 330px; font-size: 104px; }
+    #mt-l3 { top: 330px; font-size: 100px; }
+    .acc { color: var(--color-accent); }
+    #mt-ring { position: absolute; left: 240px; top: 1630px; width: 600px; height: 180px; border-radius: 50%; border: 18px solid #ffe7a3; opacity: 0; }
+    .mt-dust { position: absolute; border-radius: 50%; background: #c9965e; filter: blur(22px); opacity: 0; }
+    #mt-flash { position: absolute; inset: 0; background: #fff4d6; opacity: 0; }
+    #mt-cloud { position: absolute; left: 140px; top: 1420px; width: 800px; height: 500px; border-radius: 50%; background: #d9b48a; filter: blur(30px); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="meteor" data-width="1080" data-height="1920">
+    <div id="mt-world">
+      <div id="mt-cam">
+        <div class="mt-smoke" style="left:-200px; top:420px; width:900px; height:260px; opacity:0.55;"></div>
+        <div class="mt-smoke" style="left:420px; top:680px; width:1000px; height:300px; opacity:0.45;"></div>
+        <svg id="mt-sky" viewBox="0 0 1080 1320">
+<g fill="#4a1d10" opacity="0.85"><rect x="-20" y="983" width="111" height="337" /><rect x="93" y="1023" width="76" height="297" /><rect x="162" y="1031" width="116" height="289" /><rect x="284" y="1041" width="97" height="279" /><rect x="373" y="846" width="125" height="474" /><rect x="490" y="1014" width="100" height="306" /><rect x="593" y="997" width="77" height="323" /><rect x="667" y="857" width="77" height="463" /><rect x="735" y="1037" width="98" height="283" /><rect x="827" y="846" width="107" height="474" /><rect x="928" y="1000" width="139" height="320" /><rect x="1066" y="1008" width="93" height="312" /></g>
+<g fill="#2a120b"><rect x="136" y="580" width="28" height="740"/><rect x="128" y="670" width="44" height="14"/><rect x="130" y="810" width="40" height="12"/><path d="M136 582 Q150 520 164 582 Z"/><rect x="148" y="494" width="4" height="30"/><path d="M160 900 A90 99.00000000000001 0 0 1 340 900 Z"/><rect x="150" y="900" width="200" height="420"/><rect x="248" y="771.0" width="4" height="34"/><rect x="336" y="660" width="28" height="660"/><rect x="328" y="750" width="44" height="14"/><rect x="330" y="890" width="40" height="12"/><path d="M336 662 Q350 600 364 662 Z"/><rect x="348" y="574" width="4" height="30"/><rect x="966" y="620" width="28" height="700"/><rect x="958" y="710" width="44" height="14"/><rect x="960" y="850" width="40" height="12"/><path d="M966 622 Q980 560 994 622 Z"/><rect x="978" y="534" width="4" height="30"/></g>
+<g fill="#1a0d09"><path d="M726 1320 L744 250 L796 250 L814 1320 Z"/><path d="M712 250 L724 160 L816 160 L828 250 Z"/><rect x="740" y="120" width="60" height="44"/><rect x="767" y="30" width="6" height="92"/></g><g stroke="#3a180d" stroke-width="4" opacity="0.7"><path d="M730.0 270 L810 310 M810 270 L730 310" /><path d="M730.0 310 L810 350 M810 310 L730 350" /><path d="M730.0 350 L810 390 M810 350 L730 390" /><path d="M730.0 390 L810 430 M810 390 L730 430" /><path d="M730.0 430 L810 470 M810 430 L730 470" /><path d="M730.0 470 L810 510 M810 470 L730 510" /><path d="M730.0 510 L810 550 M810 510 L730 550" /><path d="M730.0 550 L810 590 M810 550 L730 590" /><path d="M730.0 590 L810 630 M810 590 L730 630" /><path d="M730.0 630 L810 670 M810 630 L730 670" /><path d="M730.0 670 L810 710 M810 670 L730 710" /><path d="M730.0 710 L810 750 M810 710 L730 750" /><path d="M730.0 750 L810 790 M810 750 L730 790" /><path d="M730.0 790 L810 830 M810 790 L730 830" /><path d="M730.0 830 L810 870 M810 830 L730 870" /><path d="M730.0 870 L810 910 M810 870 L730 910" /><path d="M730.0 910 L810 950 M810 910 L730 950" /><path d="M730.0 950 L810 990 M810 950 L730 990" /><path d="M730.0 990 L810 1030 M810 990 L730 1030" /><path d="M730.0 1030 L810 1070 M810 1030 L730 1070" /><path d="M730.0 1070 L810 1110 M810 1070 L730 1110" /><path d="M730.0 1110 L810 1150 M810 1110 L730 1150" /><path d="M730.0 1150 L810 1190 M810 1150 L730 1190" /><path d="M730.0 1190 L810 1230 M810 1190 L730 1230" /><path d="M730.0 1230 L810 1270 M810 1230 L730 1270" /><path d="M730.0 1270 L810 1310 M810 1270 L730 1310" /></g>
+<g fill="#1a0d09"><rect x="-10" y="971" width="157" height="349" /><rect x="161" y="873" width="167" height="447" /><rect x="340" y="680" width="170" height="640" /><rect x="516" y="943" width="132" height="377" /><rect x="668" y="940" width="189" height="380" /><rect x="861" y="940" width="119" height="380" /><rect x="986" y="968" width="128" height="352" /></g>
+<g id="mt-wins" fill="#ffcf6a"><rect x="56" y="1011" width="22" height="32" /><rect x="100" y="1011" width="22" height="32" /><rect x="12" y="1073" width="22" height="32" /><rect x="12" y="1135" width="22" height="32" /><rect x="12" y="1197" width="22" height="32" /><rect x="12" y="1259" width="22" height="32" /><rect x="227" y="913" width="22" height="32" /><rect x="183" y="975" width="22" height="32" /><rect x="227" y="975" width="22" height="32" /><rect x="271" y="1037" width="22" height="32" /><rect x="183" y="1161" width="22" height="32" /><rect x="227" y="1161" width="22" height="32" /><rect x="227" y="1223" width="22" height="32" /><rect x="271" y="1223" width="22" height="32" /><rect x="362" y="720" width="22" height="32" /><rect x="450" y="720" width="22" height="32" /><rect x="450" y="844" width="22" height="32" /><rect x="406" y="906" width="22" height="32" /><rect x="406" y="968" width="22" height="32" /><rect x="450" y="968" width="22" height="32" /><rect x="406" y="1030" width="22" height="32" /><rect x="406" y="1092" width="22" height="32" /><rect x="450" y="1092" width="22" height="32" /><rect x="362" y="1154" width="22" height="32" /><rect x="406" y="1154" width="22" height="32" /><rect x="406" y="1278" width="22" height="32" /><rect x="450" y="1278" width="22" height="32" /><rect x="538" y="983" width="22" height="32" /><rect x="582" y="983" width="22" height="32" /><rect x="538" y="1107" width="22" height="32" /><rect x="582" y="1107" width="22" height="32" /><rect x="538" y="1169" width="22" height="32" /><rect x="582" y="1169" width="22" height="32" /><rect x="734" y="980" width="22" height="32" /><rect x="778" y="1042" width="22" height="32" /><rect x="822" y="1042" width="22" height="32" /><rect x="690" y="1104" width="22" height="32" /><rect x="778" y="1104" width="22" height="32" /><rect x="822" y="1104" width="22" height="32" /><rect x="690" y="1166" width="22" height="32" /><rect x="734" y="1166" width="22" height="32" /><rect x="778" y="1166" width="22" height="32" /><rect x="822" y="1166" width="22" height="32" /><rect x="690" y="1228" width="22" height="32" /><rect x="734" y="1228" width="22" height="32" /><rect x="778" y="1228" width="22" height="32" /><rect x="822" y="1228" width="22" height="32" /><rect x="927" y="980" width="22" height="32" /><rect x="883" y="1042" width="22" height="32" /><rect x="927" y="1042" width="22" height="32" /><rect x="883" y="1104" width="22" height="32" /><rect x="927" y="1104" width="22" height="32" /><rect x="1052" y="1132" width="22" height="32" /><rect x="1052" y="1194" width="22" height="32" /></g>
+        </svg>
+        <div id="mt-burger-wrap">
+          <svg id="mt-burger" viewBox="0 0 600 600">
+            <!-- flame tail streaming up and right, behind the burger -->
+            <g id="mt-flame" style="transform-origin: 300px 330px;">
+              <path d="M170 300 C 260 120, 560 -160, 760 -330 C 600 -60, 470 180, 430 330 Z" fill="#c4361a" opacity="0.9"/>
+              <path d="M210 300 C 290 160, 520 -60, 660 -190 C 540 20, 440 200, 400 320 Z" fill="#f28c28"/>
+              <path d="M250 300 C 310 200, 460 60, 560 -40 C 480 90, 420 220, 380 310 Z" fill="#ffd166"/>
+            </g>
+            <!-- the burger -->
+            <g id="mt-bun" stroke="#140a07" stroke-width="8" stroke-linejoin="round">
+              <path d="M110 420 Q110 470 160 476 L440 476 Q490 470 490 420 Z" fill="#d98b3a"/>
+              <rect x="96" y="386" width="408" height="44" rx="22" fill="#5b2a14"/>
+              <path d="M100 372 L500 372 L480 400 L440 384 L400 404 L350 386 L300 406 L250 386 L200 404 L160 384 L120 400 Z" fill="#f2b51b"/>
+              <path d="M92 352 Q130 330 170 352 T250 352 T330 352 T410 352 T508 352 L500 378 L100 378 Z" fill="#5fae3a"/>
+              <path d="M106 340 Q106 200 300 196 Q494 200 494 340 Z" fill="#e39a44"/>
+            </g>
+            <g fill="#fff1cf">
+              <ellipse cx="220" cy="262" rx="10" ry="6" transform="rotate(-20 220 262)"/><ellipse cx="300" cy="236" rx="10" ry="6"/>
+              <ellipse cx="380" cy="262" rx="10" ry="6" transform="rotate(20 380 262)"/><ellipse cx="260" cy="300" rx="10" ry="6" transform="rotate(10 260 300)"/>
+              <ellipse cx="344" cy="296" rx="10" ry="6" transform="rotate(-10 344 296)"/><ellipse cx="420" cy="310" rx="9" ry="5"/>
+              <ellipse cx="180" cy="312" rx="9" ry="5"/>
+            </g>
+          </svg>
+        </div>
+        <div id="mt-ring"></div>
+        <div class="mt-dust" id="mt-d1" style="left:120px; top:1640px; width:360px; height:180px;"></div>
+        <div class="mt-dust" id="mt-d2" style="left:600px; top:1640px; width:360px; height:180px;"></div>
+        <div class="mt-dust" id="mt-d3" style="left:360px; top:1580px; width:360px; height:200px;"></div>
+        <div id="mt-cloud"></div>
+      </div>
+      <div class="mt-line" id="mt-l1"><span>حاجة</span> <span>نازلة</span><br/><span>من</span> <span>السما…</span></div>
+      <div class="mt-line" id="mt-l2"><span>استنى…</span><br/><span>دي</span> <span class="acc">ساندوتش؟!</span></div>
+      <div class="mt-line" id="mt-l3"><span>في</span> <span>مكان</span> <span>واحد</span><br/><span>بس</span> <span class="acc">صامد</span></div>
+      <div id="mt-flash"></div>
+    </div>
+    <div id="mt-card"><div id="mt-card-l"><span>لما</span> <span>الجوع</span><br/><span>يضرب…</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // trailer card
+    tl.fromTo("#mt-card-l span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.22, ease: "power4.out" }, 0.15);
+    tl.set("#mt-card", { opacity: 0 }, 1.55);
+    // the fireball: enters top right, lands bottom centre at 4.4
+    tl.fromTo("#mt-burger-wrap", { x: 760, y: -380, scale: 0.16, rotation: -14 },
+      { x: 240, y: 1235, scale: 1.05, rotation: 0, duration: 2.85, ease: "power2.in" }, 1.55);
+    [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].forEach((i) =>
+      tl.set("#mt-flame", { scaleY: i % 2 ? 1.08 : 0.94, scaleX: i % 3 ? 1 : 1.05 }, 1.55 + i * 0.133));
+    // titles
+    tl.fromTo("#mt-l1 span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09, ease: "power4.out" }, 1.75);
+    tl.to("#mt-l1", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 3.0);
+    tl.fromTo("#mt-l2 span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.12, ease: "power4.out" }, 3.15);
+    tl.to("#mt-l2", { opacity: 0, duration: 0.1 }, 4.38);
+    // impact at 4.4
+    tl.set("#mt-flame", { opacity: 0 }, 4.4);
+    // impact elements: invisible until 4.4 (set, then tween), so seeking back never shows them early
+    tl.set("#mt-flash", { opacity: 0.95 }, 4.4);
+    tl.to("#mt-flash", { opacity: 0, duration: 0.35, ease: "power2.out" }, 4.41);
+    tl.set("#mt-burger", { transformOrigin: "50% 79.3%", scaleY: 1, scaleX: 1 }, 0);
+    tl.set("#mt-burger", { scaleY: 0.78, scaleX: 1.12 }, 4.4);
+    tl.to("#mt-burger", { scaleY: 1, scaleX: 1, duration: 0.5, ease: "elastic.out(1, 0.45)" }, 4.41);
+    tl.set("#mt-ring", { opacity: 1, scale: 0.2 }, 4.4);
+    tl.to("#mt-ring", { opacity: 0, scale: 3.4, duration: 0.7, ease: "expo.out" }, 4.41);
+    tl.set(["#mt-d1", "#mt-d2", "#mt-d3"], { opacity: 0.9, scale: 0.6 }, 4.42);
+    tl.to("#mt-d1", { opacity: 0.55, x: -260, scale: 1.6, duration: 1.0, ease: "expo.out" }, 4.43);
+    tl.to("#mt-d2", { opacity: 0.55, x: 260, scale: 1.6, duration: 1.0, ease: "expo.out" }, 4.43);
+    tl.to("#mt-d3", { opacity: 0.5, y: -160, scale: 1.8, duration: 1.1, ease: "expo.out" }, 4.45);
+    const sh = [[22,-14,0.9],[-20,16,-0.8],[16,10,0.6],[-18,-12,-0.7],[12,14,0.5],[-14,-10,-0.4],[10,8,0.3],[-8,-6,-0.2],[4,4,0.1],[0,0,0]];
+    sh.forEach(([x,y,r],i) => tl.set("#mt-cam", { x, y, rotation: r }, 4.4 + i * 0.066));
+    // aftermath line
+    tl.fromTo("#mt-l3 span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power4.out" }, 4.55);
+    // dust swallows the frame: it becomes the end card's ground
+    tl.to("#mt-l3", { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power2.in" }, 5.98);
+    tl.fromTo("#mt-cloud", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 5.5, duration: 0.5, ease: "power2.inOut" }, 5.68);
+    window.__timelines["meteor"] = tl;
+  </script>
+</template>
