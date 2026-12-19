@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"color-accent","type":"color","label":"أصفر جيميز","default":"#FFD21F"},
+    {"id":"color-threat","type":"color","label":"لون الخطر","default":"#D7261E"}
+  ]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/three.min.js"></script>
+    <style>
+      :root { --color-accent: #ffd21f; --color-threat: #d7261e; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #d5d9de; }
+      #root { position: relative; width: 100%; height: 100%; background: #d5d9de; }
+      #pv { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28.5" data-width="1080" data-height="1920">
+      <!-- the 3D previz: one greybox world, the camera follows the director's decisions -->
+      <canvas id="pv" class="clip" data-start="0" data-duration="18.5" data-track-index="0" width="720" height="1280"></canvas>
+
+      <div id="cards" class="clip" data-composition-id="cards" data-composition-src="compositions/cards.html"
+        data-start="0" data-duration="18.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="trailer" class="clip" data-composition-id="trailer" data-composition-src="compositions/trailer.html"
+        data-start="18.5" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="dish" class="clip" data-composition-id="dish" data-composition-src="compositions/dish.html"
+        data-start="21.5" data-duration="7" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <audio id="sfx-descend" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="0.6" data-duration="3.2" data-track-index="10" data-volume="0.35" data-fade-out="0.6"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.mp3" data-start="5.89" data-duration="3.0" data-track-index="11" data-volume="0.42"></audio>
+      <audio id="sfx-meteor" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="8.8" data-duration="2.0" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="sfx-dam" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="15.16" data-duration="1.6" data-track-index="10" data-volume="0.32"></audio>
+      <audio id="sfx-title" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="18.47" data-duration="2.0" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="sfx-dish" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="21.36" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+    <script>
+      (function () {
+        const W = 720, H = 1280;
+        const canvas = document.getElementById("pv");
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+        renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xd5d9de);
+        scene.fog = new THREE.Fog(0xd5d9de, 260, 950);
+        const cam = new THREE.PerspectiveCamera(52, W / H, 0.5, 3000);
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x8c8c8c, 0.95));
+        const sun = new THREE.DirectionalLight(0xffffff, 1.15);
+        sun.position.set(-260, 420, 220); sun.castShadow = true;
+        sun.shadow.mapSize.set(1024, 1024);
+        Object.assign(sun.shadow.camera, { left: -480, right: 480, top: 480, bottom: -480, near: 10, far: 1400 });
+        scene.add(sun);
+
+        const M = (c, r = 0.9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+        const grey = M(0xd0d0d0), dark = M(0xa9a9a9), ground = M(0xb9b9b9);
+        const threat = M(0xd7261e, 0.5), cheese = M(0xf0c030, 0.45), choc = M(0x7a2a14, 0.4), seedM = M(0xf4f1e8, 0.6);
+        const add = (geo, mat, x, y, z, cast = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; scene.add(m); return m; };
+
+        // the board + the waffle ground (city blocks)
+        add(new THREE.BoxGeometry(1000, 10, 1000), ground, 0, -5, 0, false);
+        for (let i = -16; i <= 16; i++) {
+          add(new THREE.BoxGeometry(1000, 3, 4), dark, 0, 1.5, i * 30, false);
+          add(new THREE.BoxGeometry(4, 3, 1000), dark, i * 30, 1.5, 0, false);
+        }
+
+        // smash-burger towers: Single / Double / Triple make the skyline
+        function burger(x, z, n) {
+          let y = 0;
+          add(new THREE.CylinderGeometry(40, 42, 14, 32), grey, x, (y += 7), z); y += 7;
+          for (let k = 0; k < n; k++) {
+            add(new THREE.CylinderGeometry(47, 46, 10, 32), dark, x, y + 5, z); y += 10;
+            add(new THREE.CylinderGeometry(49, 49, 2.5, 32), grey, x, y + 1.25, z); y += 2.5;
+          }
+          add(new THREE.CylinderGeometry(42, 42, 5, 32), grey, x, y + 2.5, z); y += 5;
+          const lt = add(new THREE.TorusGeometry(44, 4, 8, 28), grey, x, y + 2, z); lt.rotation.x = Math.PI / 2; y += 4;
+          const top = add(new THREE.SphereGeometry(44, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), grey, x, y, z);
+          top.scale.y = 0.78;
+          return y + 44 * 0.78;
+        }
+        const HERO = { x: 0, z: -80 };
+        const heroTop = burger(HERO.x, HERO.z, 3);
+        [[-130, -40, 1], [130, -60, 2], [-210, -170, 3], [220, -180, 1], [-70, -230, 2], [90, -270, 3],
+         [-280, -60, 2], [300, -60, 3], [-320, -230, 1], [330, -260, 2]].forEach(([x, z, n]) => burger(x, z, n));
+
+        // the twister = the tunnel (open tube along z)
+        const TUN = { x: 230, z: 70, r: 32, len: 180 };
+        const tube = add(new THREE.CylinderGeometry(TUN.r, TUN.r, TUN.len, 40, 1, true), grey, TUN.x, TUN.r, TUN.z);
+        tube.rotation.x = Math.PI / 2; tube.material = new THREE.MeshStandardMaterial({ color: 0xcdcdcd, roughness: 0.9, side: THREE.DoubleSide });
+        for (let k = 0; k < 4; k++) add(new THREE.BoxGeometry(12, 10, 60), dark, TUN.x - 18 + k * 12, 10 + (k % 2) * 8, TUN.z - 10);
+
+        // the pancake dam + the hero seed (south of the city)
+        const DAM = { z: 430 }, HERO_SEED = { x: 0, z: 232 };
+        const dam = [];
+        for (let k = 0; k < 9; k++) dam.push(add(new THREE.CylinderGeometry(78, 78, 9, 40), k % 2 ? grey : dark, 0, 4.5 + k * 9.5, DAM.z));
+        const hero = add(new THREE.SphereGeometry(3.4, 20, 14), seedM, HERO_SEED.x, 2.2, HERO_SEED.z); hero.scale.set(1, 0.6, 0.78);
+
+        // threats
+        const chili = add(new THREE.TorusGeometry(16, 6, 14, 36), threat, HERO.x, 600, HERO.z);
+        const drips = [];
+        for (let k = 0; k < 10; k++) {
+          const a = (k / 10) * Math.PI * 2 + 0.3;
+          const d = add(new THREE.CylinderGeometry(4.5, 3, 1, 10), cheese, HERO.x + Math.sin(a) * 48, 0, HERO.z + Math.cos(a) * 48);
+          d.visible = false; drips.push(d);
+        }
+        const pool = add(new THREE.CylinderGeometry(1, 1, 1.2, 40), cheese, HERO.x, 3.6, HERO.z, false); pool.visible = false;
+        const seeds = [];
+        for (let k = 0; k < 16; k++) { const s = add(new THREE.SphereGeometry(3.2, 14, 10), seedM, 0, 0, 0); s.scale.set(1, 0.6, 0.78); seeds.push(s); }
+        const waveGeo = new THREE.PlaneGeometry(760, 1, 80, 1);
+        const wave = add(waveGeo, new THREE.MeshStandardMaterial({ color: 0x7a2a14, roughness: 0.35, side: THREE.DoubleSide }), 0, 0, DAM.z);
+        wave.rotation.y = Math.PI;
+        const wavePos = waveGeo.attributes.position, waveBase = Float32Array.from(wavePos.array);
+
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const lerp = (a, b, u) => a + (b - a) * u;
+        const io = (u) => u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+        function shake(t, t0, dur, amp) { if (t < t0 || t > t0 + dur) return [0, 0]; const k = 1 - (t - t0) / dur; return [Math.sin(t * 97) * amp * k, Math.cos(t * 83) * amp * k]; }
+
+        function renderAt(t) {
+          // reset dynamic state from t alone
+          chili.position.set(HERO.x, 900, HERO.z); chili.rotation.set(Math.PI / 2, 0, 0);
+          drips.forEach((d) => (d.visible = false)); pool.visible = false;
+          seeds.forEach((s) => (s.visible = false));
+          wave.visible = false; dam.forEach((d, k) => { d.position.set(0, 4.5 + k * 9.5, DAM.z); d.rotation.set(0, 0, 0); });
+          let pos, look;
+
+          if (t < 3.5) { // 1. انزل
+            const u = io(clamp(t / 3.3, 0, 1));
+            pos = v3(0, lerp(720, 6, u), lerp(520, 190, u)); look = v3(0, lerp(0, 40, u), lerp(-40, -80, u));
+          } else if (t < 6.0) { // 2. tracking along the towers
+            const u = (t - 3.5) / 2.5; const x = lerp(-230, 210, u);
+            pos = v3(x, 12, 150); look = v3(x * 0.85, 40, -110);
+          } else if (t < 8.95) { // 3. وقّع معاه
+            const u = clamp((t - 6.0) / 2.9, 0, 1);
+            const y = lerp(560, heroTop + 2, u * u);
+            chili.position.set(HERO.x, y, HERO.z); chili.rotation.set(Math.PI / 2 - 0.3, 0, t * 2.2);
+            pos = v3(HERO.x + 20, y + 95, HERO.z + 150); look = v3(HERO.x, y - 25, HERO.z - 20);
+          } else if (t < 11.0) { // 4. lava
+            chili.position.set(HERO.x + 6, heroTop - 3, HERO.z + 4); chili.rotation.set(Math.PI / 2 - 0.5, 0.2, 0);
+            const u = clamp((t - 9.0) / 1.8, 0, 1);
+            drips.forEach((d, k) => {
+              const len = Math.max(1, (heroTop - 30) * clamp(u * (0.8 + (k % 3) * 0.12), 0, 1));
+              d.visible = true; d.scale.y = len; d.position.y = heroTop - 26 - len / 2;
+            });
+            pool.visible = u > 0.55; const pr = lerp(48, 80, clamp((u - 0.55) / 0.45, 0, 1)); pool.scale.set(pr, 1, pr);
+            const [sx, sy] = shake(t, 9.0, 0.45, 7);
+            pos = v3(sx, 64 + sy, 130); look = v3(0, 62, HERO.z);
+          } else if (t < 14.5) { // 5. اثبت: locked at the tunnel mouth
+            seeds.forEach((s, k) => {
+              const t0 = 11.3 + k * 0.17; const run = Math.max(0, t - t0);
+              const z = TUN.z - 40 + run * 62; if (t < t0 || z > TUN.z + 175) return;
+              s.visible = true; s.position.set(TUN.x + ((k * 37) % 30) - 15, 2.4 + Math.abs(Math.sin(run * 9 + k)) * 1.6, z);
+            });
+            pos = v3(TUN.x, 9, TUN.z + 190); look = v3(TUN.x, 24, TUN.z - 20);
+          } else { // 6. قرّب على البطل — cut one frame before the wave touches
+            const crack = clamp((t - 15.2) / 0.8, 0, 1);
+            dam.forEach((d, k) => { if (k >= 6) { d.position.z = DAM.z - crack * (k - 5) * 18; d.position.y -= crack * (k - 5) * 6; d.rotation.x = -crack * 0.35; } });
+            const u = clamp((t - 15.3) / 3.17, 0, 1);
+            const zw = lerp(DAM.z - 70, HERO_SEED.z + 5, Math.pow(u, 1.5));
+            const hw = lerp(10, 78, Math.min(1, u * 1.4));
+            wave.visible = t > 15.3; wave.position.z = zw;
+            for (let i = 0; i < wavePos.count; i++) {
+              const bx = waveBase[i * 3], top = waveBase[i * 3 + 1] > 0;
+              wavePos.setY(i, top ? hw + Math.sin(bx * 0.04 + t * 6) * 6 + Math.sin(bx * 0.11 - t * 9) * 3 : 0);
+            }
+            wavePos.needsUpdate = true; waveGeo.computeVertexNormals();
+            const p = io(clamp((t - 14.5) / 4.0, 0, 1));
+            const [sx, sy] = shake(t, 15.2, 0.5, 1.2);
+            pos = v3(sx, 7 + sy, lerp(160, 204, p)); look = v3(0, 30, 330);
+          }
+          cam.position.copy(pos); cam.lookAt(look); cam.updateProjectionMatrix();
+          renderer.render(scene, cam);
+        }
+        window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+        renderAt(0);
+      })();
+    </script>
+  </body>
+</html>
